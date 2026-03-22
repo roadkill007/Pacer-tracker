@@ -51,7 +51,7 @@ export default function TrackScreen() {
   const isPaused = sessionState === "paused";
   const isIdle = sessionState === "idle";
 
-  useSensors(isRunning);
+  useSensors(!isIdle, isRunning);
 
   const pulseAnim = useRef(new Animated.Value(1)).current;
   const pulseRef = useRef<Animated.CompositeAnimation | null>(null);
