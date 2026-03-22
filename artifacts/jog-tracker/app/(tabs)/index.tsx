@@ -498,7 +498,7 @@ const styles = StyleSheet.create({
   viewHistoryText: { fontSize: 14 },
   controls: {
     alignItems: "center",
-    paddingTop: 16,
+    paddingTop: 1,
     borderTopWidth: StyleSheet.hairlineWidth,
   },
   startBtnInner: {
