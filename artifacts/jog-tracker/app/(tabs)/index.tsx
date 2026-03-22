@@ -414,7 +414,8 @@ const styles = StyleSheet.create({
   },
   timerCard: {
     borderRadius: 24,
-    padding: 32,
+    paddingVertical: 3,
+    paddingHorizontal: 32,
     alignItems: "center",
     overflow: "hidden",
     shadowOffset: { width: 0, height: 2 },
