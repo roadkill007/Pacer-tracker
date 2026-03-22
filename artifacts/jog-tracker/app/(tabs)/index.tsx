@@ -5,6 +5,7 @@ import { router } from "expo-router";
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import {
   Animated,
+  Dimensions,
   Platform,
   Pressable,
   StyleSheet,
@@ -21,6 +22,10 @@ import { formatDistance, formatDuration, formatSpeed } from "@/utils/format";
 
 const PULSE_MIN = 0.975;
 const PULSE_MAX = 1.025;
+const SCREEN_WIDTH = Dimensions.get("window").width;
+const CARD_GAP = 12;
+const H_PAD = 20;
+const CARD_WIDTH = (SCREEN_WIDTH - H_PAD * 2 - CARD_GAP) / 2;
 
 export default function TrackScreen() {
   const colorScheme = useColorScheme();
@@ -94,9 +99,6 @@ export default function TrackScreen() {
     setShowSummary(true);
   }, [stopSession]);
 
-  const webTopPad = isWeb ? 67 : 0;
-  const webBottomPad = isWeb ? 34 : 0;
-
   return (
     <View style={[styles.container, { backgroundColor: colors.background }]}>
       <View
@@ -104,7 +106,7 @@ export default function TrackScreen() {
           styles.scrollContent,
           {
             flex: 1,
-            paddingTop: isWeb ? webTopPad + 16 : insets.top + 16,
+            paddingTop: isWeb ? 83 : insets.top + 16,
             paddingBottom: 8,
           },
         ]}
@@ -114,14 +116,11 @@ export default function TrackScreen() {
         </Text>
 
         {/* Timer Card */}
-        <Animated.View style={{ transform: [{ scale: pulseAnim }], marginBottom: 16 }}>
+        <Animated.View style={[styles.timerCardShadow, { transform: [{ scale: pulseAnim }], marginBottom: 16 }]}>
           <View
             style={[
               styles.timerCard,
-              {
-                backgroundColor: isRunning ? colors.accentLight : colors.surface,
-                shadowColor: colors.cardShadow,
-              },
+              { backgroundColor: isRunning ? "#2563EB" : colors.surface },
             ]}
           >
             {isRunning && (
@@ -132,19 +131,17 @@ export default function TrackScreen() {
                 style={StyleSheet.absoluteFill}
               />
             )}
-            <View style={styles.timerStatusRow}>
-              <Text
-                style={[
-                  styles.timerLabel,
-                  {
-                    fontFamily: "Inter_500Medium",
-                    color: isRunning ? "rgba(255,255,255,0.8)" : colors.textSecondary,
-                  },
-                ]}
-              >
-                {isRunning ? "RUNNING" : isPaused ? "PAUSED" : "READY"}
-              </Text>
-            </View>
+            <Text
+              style={[
+                styles.timerLabel,
+                {
+                  fontFamily: "Inter_500Medium",
+                  color: isRunning ? "rgba(255,255,255,0.8)" : colors.textSecondary,
+                },
+              ]}
+            >
+              {isRunning ? "RUNNING" : isPaused ? "PAUSED" : "READY"}
+            </Text>
             <Text
               style={[
                 styles.timerText,
@@ -159,8 +156,8 @@ export default function TrackScreen() {
           </View>
         </Animated.View>
 
-        {/* Metrics Grid */}
-        <View style={styles.metricsGrid}>
+        {/* Metrics Grid — 2×2, explicit margins instead of gap */}
+        <View style={styles.metricsRow}>
           <MetricCard
             icon="speedometer-outline"
             label="Speed"
@@ -176,6 +173,8 @@ export default function TrackScreen() {
             unit="steps"
             colors={colors}
           />
+        </View>
+        <View style={styles.metricsRow}>
           <MetricCard
             icon="map-outline"
             label="Distance"
@@ -194,7 +193,7 @@ export default function TrackScreen() {
 
         {/* Disclaimer */}
         <Text style={[styles.disclaimer, { color: colors.textTertiary, fontFamily: "Inter_400Regular" }]}>
-          ⓘ Calorie & weight estimates assume avg body weight. Add your weight for accuracy.
+          Calorie & weight estimates assume avg body weight.
         </Text>
 
         {/* Avg Speed */}
@@ -205,7 +204,6 @@ export default function TrackScreen() {
               {
                 backgroundColor: colors.surface,
                 borderColor: colors.border,
-                shadowColor: colors.cardShadow,
               },
             ]}
           >
@@ -227,7 +225,6 @@ export default function TrackScreen() {
               {
                 backgroundColor: colors.surface,
                 borderColor: colors.accent + "50",
-                shadowColor: colors.cardShadow,
               },
             ]}
           >
@@ -255,7 +252,7 @@ export default function TrackScreen() {
       </View>
 
       {/* Controls */}
-      <View style={styles.controls}>
+      <View style={[styles.controls, { paddingBottom: isWeb ? 34 : insets.bottom + 8 }]}>
         {isIdle && (
           <Pressable
             onPress={handleStart}
@@ -284,6 +281,7 @@ export default function TrackScreen() {
             >
               <Ionicons name="pause" size={24} color={colors.text} />
             </Pressable>
+            <View style={styles.runningControlsGap} />
             <Pressable
               onPress={handleStop}
               style={({ pressed }) => [{ opacity: pressed ? 0.85 : 1 }]}
@@ -317,6 +315,7 @@ export default function TrackScreen() {
                 <Text style={[styles.btnText, { fontFamily: "Inter_700Bold" }]}>Resume</Text>
               </LinearGradient>
             </Pressable>
+            <View style={styles.runningControlsGap} />
             <Pressable
               onPress={handleStop}
               style={({ pressed }) => [
@@ -349,28 +348,26 @@ function MetricCard({
   highlight?: boolean;
 }) {
   return (
-    <View
-      style={[
-        styles.metricCard,
-        {
-          backgroundColor: "#ffffff",
-          borderColor: "transparent",
-          shadowColor: colors.cardShadow,
-        },
-      ]}
-    >
-      <Ionicons name={icon as keyof typeof Ionicons.glyphMap} size={20} color={highlight ? colors.accent : colors.textSecondary} />
-      <Text style={[styles.metricLabel, { color: colors.textSecondary, fontFamily: "Inter_500Medium" }]}>
-        {label}
-      </Text>
-      <Text style={[styles.metricValue, { color: "#0f0f0f", fontFamily: "Inter_700Bold" }]}>
-        {value}
-      </Text>
-      {unit ? (
-        <Text style={[styles.metricUnit, { color: colors.textTertiary, fontFamily: "Inter_400Regular" }]}>
-          {unit}
+    <View style={[styles.metricCardShadow, { shadowColor: colors.cardShadow }]}>
+      <View
+        style={[
+          styles.metricCard,
+          { backgroundColor: "#ffffff", borderColor: colors.border },
+        ]}
+      >
+        <Ionicons name={icon} size={20} color={highlight ? colors.accent : colors.textSecondary} />
+        <Text style={[styles.metricLabel, { color: colors.textSecondary, fontFamily: "Inter_500Medium" }]}>
+          {label}
         </Text>
-      ) : null}
+        <Text style={[styles.metricValue, { color: "#0f0f0f", fontFamily: "Inter_700Bold" }]}>
+          {value}
+        </Text>
+        {unit ? (
+          <Text style={[styles.metricUnit, { color: colors.textTertiary, fontFamily: "Inter_400Regular" }]}>
+            {unit}
+          </Text>
+        ) : null}
+      </View>
     </View>
   );
 }
@@ -398,103 +395,88 @@ function SummaryStat({
 
 const styles = StyleSheet.create({
   container: { flex: 1 },
-  scrollContent: { paddingHorizontal: 20 },
+  scrollContent: { paddingHorizontal: H_PAD },
   header: {
     fontSize: 23,
     marginBottom: 22,
     letterSpacing: -0.5,
-    fontWeight: "bold",
     textAlign: "center",
+  },
+  timerCardShadow: {
+    borderRadius: 24,
+    shadowOffset: { width: 0, height: 4 },
+    shadowOpacity: 0.1,
+    shadowRadius: 12,
+    elevation: 4,
   },
   timerCard: {
     borderRadius: 24,
-    paddingVertical: 3,
+    paddingVertical: 12,
     paddingHorizontal: 32,
     alignItems: "center",
     overflow: "hidden",
-    shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 1,
-    shadowRadius: 8,
-    elevation: 3,
-  },
-  timerStatusRow: {
-    flexDirection: "row",
-    alignItems: "center",
-    gap: 8,
-    marginBottom: 10,
   },
   timerLabel: {
     fontSize: 12,
     letterSpacing: 2.5,
-    paddingTop: 9,
-    paddingBottom: 0,
+    marginBottom: 4,
   },
   timerText: {
-    fontSize: 53,
-    letterSpacing: -2,
-    marginTop: -5,
-    marginBottom: -5,
+    fontSize: 52,
+    letterSpacing: -1,
+    lineHeight: 60,
   },
-  metricsGrid: {
+  metricsRow: {
     flexDirection: "row",
-    flexWrap: "wrap",
-    gap: 12,
-    marginBottom: 12,
+    justifyContent: "space-between",
+    marginBottom: CARD_GAP,
+  },
+  metricCardShadow: {
+    width: CARD_WIDTH,
+    borderRadius: 18,
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.08,
+    shadowRadius: 6,
+    elevation: 2,
   },
   metricCard: {
-    width: "47.5%",
     borderRadius: 18,
     borderWidth: 1,
     padding: 16,
-    gap: 4,
-    shadowOffset: { width: 0, height: 1 },
-    shadowOpacity: 1,
-    shadowRadius: 4,
-    elevation: 2,
+    overflow: "hidden",
   },
-  metricLabel: { fontSize: 12, marginTop: 4 },
-  metricValue: { fontSize: 24, marginTop: 2 },
-  metricUnit: { fontSize: 11 },
+  metricLabel: { fontSize: 12, marginTop: 6 },
+  metricValue: { fontSize: 24, marginTop: 2, lineHeight: 30 },
+  metricUnit: { fontSize: 11, marginTop: 2 },
   disclaimer: {
     fontSize: 11,
     textAlign: "center",
-    marginTop: 6,
-    marginBottom: 4,
-    paddingHorizontal: 8,
+    marginTop: 2,
+    marginBottom: 8,
     lineHeight: 16,
   },
   avgCard: {
     flexDirection: "row",
     alignItems: "center",
-    gap: 10,
     borderRadius: 16,
     borderWidth: 1,
     padding: 14,
-    marginTop: 4,
-    shadowOffset: { width: 0, height: 1 },
-    shadowOpacity: 1,
-    shadowRadius: 4,
-    elevation: 2,
+    marginBottom: 8,
   },
-  avgLabel: { flex: 1, fontSize: 14 },
+  avgLabel: { flex: 1, fontSize: 14, marginLeft: 10 },
   avgValue: { fontSize: 16 },
   summaryCard: {
     borderRadius: 20,
     borderWidth: 1.5,
     padding: 20,
-    marginTop: 16,
-    shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 1,
-    shadowRadius: 8,
-    elevation: 3,
+    marginTop: 8,
   },
   summaryHeader: {
     flexDirection: "row",
     alignItems: "center",
-    gap: 8,
     marginBottom: 16,
   },
-  summaryTitle: { fontSize: 17 },
+  summaryTitle: { fontSize: 17, marginLeft: 8 },
   summaryStats: { flexDirection: "row", justifyContent: "space-between" },
   viewHistoryText: { fontSize: 14 },
   controls: {
@@ -504,28 +486,23 @@ const styles = StyleSheet.create({
   startBtnInner: {
     flexDirection: "row",
     alignItems: "center",
-    gap: 10,
     paddingVertical: 18,
     paddingHorizontal: 48,
     borderRadius: 50,
-    shadowColor: "#2563EB",
-    shadowOffset: { width: 0, height: 6 },
-    shadowOpacity: 0.4,
-    shadowRadius: 14,
-    elevation: 7,
+    elevation: 6,
   },
   iconBtn: {
     width: 60,
     height: 60,
-    borderRadius: 50,
+    borderRadius: 30,
     borderWidth: 1.5,
     alignItems: "center",
     justifyContent: "center",
   },
   runningControls: {
     flexDirection: "row",
-    gap: 16,
     alignItems: "center",
   },
-  btnText: { fontSize: 18, color: "#fff", letterSpacing: -0.2 },
+  runningControlsGap: { width: 16 },
+  btnText: { fontSize: 18, color: "#fff", letterSpacing: -0.2, marginLeft: 10 },
 });

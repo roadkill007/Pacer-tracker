@@ -25,6 +25,9 @@ import {
 } from "@/utils/stats";
 
 const { width } = Dimensions.get("window");
+const H_PAD = 20;
+const CARD_GAP = 12;
+const CARD_WIDTH = (width - H_PAD * 2 - CARD_GAP) / 2;
 
 type TabType = "today" | "week" | "alltime";
 
@@ -50,19 +53,15 @@ export default function DashboardScreen() {
   const maxDist = Math.max(...weeklyBars.map((b) => b.distanceKm), 0.1);
   const todayIdx = today.getDay();
 
-  const webTopPad = isWeb ? 67 : 0;
-  const webBottomPad = isWeb ? 34 : 0;
-
   return (
     <View style={[styles.container, { backgroundColor: colors.background }]}>
       <ScrollView
-        contentInsetAdjustmentBehavior="automatic"
         showsVerticalScrollIndicator={false}
         contentContainerStyle={[
           styles.scrollContent,
           {
-            paddingTop: isWeb ? webTopPad + 16 : insets.top + 16,
-            paddingBottom: isWeb ? webBottomPad + 120 : insets.bottom + 120,
+            paddingTop: isWeb ? 83 : insets.top + 16,
+            paddingBottom: isWeb ? 154 : insets.bottom + 120,
           },
         ]}
       >
@@ -78,7 +77,7 @@ export default function DashboardScreen() {
               onPress={() => setActiveTab(tab)}
               style={[
                 styles.tabBtn,
-                activeTab === tab && { backgroundColor: colors.surface, shadowColor: colors.cardShadow },
+                activeTab === tab && { backgroundColor: colors.surface },
               ]}
             >
               <Text
@@ -108,30 +107,40 @@ export default function DashboardScreen() {
           </View>
         ) : (
           <>
-            <View style={styles.statsGrid}>
+            {/* Stats Grid — 3 rows × 2 cols, explicit margins */}
+            <View style={styles.statsRow}>
               <StatCard icon="timer-outline" label="Total Time" value={formatDuration(activeStats.totalDurationSeconds)} colors={colors} />
               <StatCard icon="map-outline" label="Distance" value={formatDistance(activeStats.totalDistanceMeters)} colors={colors} />
+            </View>
+            <View style={styles.statsRow}>
               <StatCard icon="flame-outline" label="Calories" value={`${activeStats.totalCalories}`} unit="kcal" colors={colors} highlight />
               <StatCard icon="footsteps-outline" label="Steps" value={activeStats.totalSteps.toLocaleString()} colors={colors} />
+            </View>
+            <View style={styles.statsRow}>
               <StatCard icon="speedometer-outline" label="Avg Speed" value={`${activeStats.avgSpeedKmh}`} unit="km/h" colors={colors} />
               <StatCard icon="trending-up-outline" label="Sessions" value={`${activeStats.totalSessions}`} colors={colors} />
-              <StatCard icon="barbell-outline" label="Lbs Lost" value={`${activeStats.totalLbsLost}`} unit="lbs" colors={colors} highlight />
             </View>
 
-            {/* Pounds Lost Feature Banner */}
-            <View style={[styles.lbsBanner, { backgroundColor: colors.accent, shadowColor: colors.accent }]}>
-              <View style={styles.lbsBannerLeft}>
-                <Text style={[styles.lbsBannerLabel, { fontFamily: "Inter_500Medium" }]}>
-                  Pounds Lost
-                </Text>
-                <Text style={[styles.lbsBannerValue, { fontFamily: "Inter_700Bold" }]}>
-                  {activeStats.totalLbsLost} lbs
-                </Text>
-                <Text style={[styles.lbsBannerSub, { fontFamily: "Inter_400Regular" }]}>
-                  {(activeStats.totalDistanceMeters / 1000).toFixed(1)} km × 62.1 ÷ 3,500
-                </Text>
-              </View>
-              <View style={styles.lbsBannerIcon}>
+            {/* Pounds Lost Banner */}
+            <View style={[styles.lbsBannerShadow, { shadowColor: colors.accent }]}>
+              <View style={styles.lbsBanner}>
+                <LinearGradient
+                  colors={["#3B82F6", "#1D4ED8"]}
+                  start={{ x: 0, y: 0 }}
+                  end={{ x: 1, y: 0 }}
+                  style={StyleSheet.absoluteFill}
+                />
+                <View style={styles.lbsBannerLeft}>
+                  <Text style={[styles.lbsBannerLabel, { fontFamily: "Inter_500Medium" }]}>
+                    Pounds Lost
+                  </Text>
+                  <Text style={[styles.lbsBannerValue, { fontFamily: "Inter_700Bold" }]}>
+                    {activeStats.totalLbsLost} lbs
+                  </Text>
+                  <Text style={[styles.lbsBannerSub, { fontFamily: "Inter_400Regular" }]}>
+                    {(activeStats.totalDistanceMeters / 1000).toFixed(1)} km × 62.1 ÷ 3,500
+                  </Text>
+                </View>
                 <Ionicons name="scale-outline" size={40} color="rgba(255,255,255,0.85)" />
               </View>
             </View>
@@ -139,7 +148,7 @@ export default function DashboardScreen() {
         )}
 
         {/* Weekly Chart */}
-        <View style={[styles.chartSection, { backgroundColor: colors.surface, borderColor: colors.border, shadowColor: colors.cardShadow }]}>
+        <View style={[styles.chartSection, { backgroundColor: colors.surface, borderColor: colors.border }]}>
           <Text style={[styles.chartTitle, { color: colors.text, fontFamily: "Inter_600SemiBold" }]}>
             Weekly Distance
           </Text>
@@ -178,16 +187,24 @@ export default function DashboardScreen() {
 
         {/* Pace Card */}
         {activeStats.avgPaceMinKm > 0 && (
-          <View style={[styles.paceCard, { backgroundColor: colors.accent, shadowColor: "#FF5E1F" }]}>
-            <View>
-              <Text style={[styles.paceLabel, { color: "rgba(255,255,255,0.75)", fontFamily: "Inter_500Medium" }]}>
-                Average Pace
-              </Text>
-              <Text style={[styles.paceValue, { color: "#fff", fontFamily: "Inter_700Bold" }]}>
-                {activeStats.avgPaceMinKm.toFixed(1)} min/km
-              </Text>
+          <View style={[styles.paceCardShadow, { shadowColor: colors.accent }]}>
+            <View style={styles.paceCard}>
+              <LinearGradient
+                colors={["#2563EB", "#1D4ED8"]}
+                start={{ x: 0, y: 0 }}
+                end={{ x: 1, y: 0 }}
+                style={StyleSheet.absoluteFill}
+              />
+              <View>
+                <Text style={[styles.paceLabel, { color: "rgba(255,255,255,0.75)", fontFamily: "Inter_500Medium" }]}>
+                  Average Pace
+                </Text>
+                <Text style={[styles.paceValue, { color: "#fff", fontFamily: "Inter_700Bold" }]}>
+                  {activeStats.avgPaceMinKm.toFixed(1)} min/km
+                </Text>
+              </View>
+              <Ionicons name="stopwatch-outline" size={36} color="rgba(255,255,255,0.8)" />
             </View>
-            <Ionicons name="stopwatch-outline" size={36} color="rgba(255,255,255,0.8)" />
           </View>
         )}
       </ScrollView>
@@ -211,35 +228,36 @@ function StatCard({
   highlight?: boolean;
 }) {
   return (
-    <View
-      style={[
-        styles.statCard,
-        {
-          backgroundColor: highlight ? colors.accent + "10" : colors.surface,
-          borderColor: highlight ? colors.accent + "35" : colors.border,
-          shadowColor: colors.cardShadow,
-        },
-      ]}
-    >
-      <Ionicons name={icon as keyof typeof Ionicons.glyphMap} size={20} color={highlight ? colors.accent : colors.textSecondary} />
-      <Text style={[styles.statLabel, { color: colors.textSecondary, fontFamily: "Inter_500Medium" }]}>
-        {label}
-      </Text>
-      <Text style={[styles.statValue, { color: highlight ? colors.accent : colors.text, fontFamily: "Inter_700Bold" }]}>
-        {value}
-        {unit ? (
-          <Text style={[styles.statUnit, { color: colors.textTertiary, fontFamily: "Inter_400Regular" }]}>
-            {" "}{unit}
-          </Text>
-        ) : null}
-      </Text>
+    <View style={[styles.statCardShadow, { shadowColor: colors.cardShadow }]}>
+      <View
+        style={[
+          styles.statCard,
+          {
+            backgroundColor: highlight ? colors.accent + "10" : colors.surface,
+            borderColor: highlight ? colors.accent + "35" : colors.border,
+          },
+        ]}
+      >
+        <Ionicons name={icon} size={20} color={highlight ? colors.accent : colors.textSecondary} />
+        <Text style={[styles.statLabel, { color: colors.textSecondary, fontFamily: "Inter_500Medium" }]}>
+          {label}
+        </Text>
+        <Text style={[styles.statValue, { color: highlight ? colors.accent : colors.text, fontFamily: "Inter_700Bold" }]}>
+          {value}
+          {unit ? (
+            <Text style={[styles.statUnit, { color: colors.textTertiary, fontFamily: "Inter_400Regular" }]}>
+              {" "}{unit}
+            </Text>
+          ) : null}
+        </Text>
+      </View>
     </View>
   );
 }
 
 const styles = StyleSheet.create({
   container: { flex: 1 },
-  scrollContent: { paddingHorizontal: 20 },
+  scrollContent: { paddingHorizontal: H_PAD },
   header: {
     fontSize: 28,
     marginBottom: 20,
@@ -251,17 +269,12 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     padding: 4,
     marginBottom: 18,
-    gap: 4,
   },
   tabBtn: {
     flex: 1,
     paddingVertical: 9,
     borderRadius: 10,
     alignItems: "center",
-    shadowOffset: { width: 0, height: 1 },
-    shadowOpacity: 0.06,
-    shadowRadius: 3,
-    elevation: 1,
   },
   tabText: { fontSize: 13 },
   emptyState: {
@@ -269,72 +282,47 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     padding: 36,
     alignItems: "center",
-    gap: 8,
     marginBottom: 18,
   },
   emptyTitle: { fontSize: 16, marginTop: 8 },
-  emptyText: { fontSize: 14, textAlign: "center" },
-  statsGrid: {
+  emptyText: { fontSize: 14, textAlign: "center", marginTop: 4 },
+  statsRow: {
     flexDirection: "row",
-    flexWrap: "wrap",
-    gap: 12,
-    marginBottom: 18,
+    justifyContent: "space-between",
+    marginBottom: CARD_GAP,
+  },
+  statCardShadow: {
+    width: CARD_WIDTH,
+    borderRadius: 18,
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.08,
+    shadowRadius: 6,
+    elevation: 2,
   },
   statCard: {
-    width: (width - 52) / 2,
     borderRadius: 18,
     borderWidth: 1,
     padding: 16,
-    gap: 6,
-    shadowOffset: { width: 0, height: 1 },
-    shadowOpacity: 1,
-    shadowRadius: 4,
-    elevation: 2,
+    overflow: "hidden",
   },
-  statLabel: { fontSize: 12 },
-  statValue: { fontSize: 22 },
+  statLabel: { fontSize: 12, marginTop: 6 },
+  statValue: { fontSize: 22, marginTop: 2, lineHeight: 28 },
   statUnit: { fontSize: 13 },
-  chartSection: {
+  lbsBannerShadow: {
     borderRadius: 20,
-    borderWidth: 1,
-    padding: 18,
     marginBottom: 16,
-    shadowOffset: { width: 0, height: 1 },
-    shadowOpacity: 1,
-    shadowRadius: 4,
-    elevation: 2,
-  },
-  chartTitle: { fontSize: 15, marginBottom: 16 },
-  chart: { flexDirection: "row", alignItems: "flex-end", height: 130 },
-  barGroup: { flex: 1, alignItems: "center", gap: 4 },
-  barValue: { fontSize: 9, height: 14 },
-  barWrapper: { flex: 1, justifyContent: "flex-end", width: "55%" },
-  bar: { width: "100%" },
-  barDay: { fontSize: 10, marginTop: 4 },
-  paceCard: {
-    borderRadius: 20,
-    padding: 20,
-    flexDirection: "row",
-    justifyContent: "space-between",
-    alignItems: "center",
     shadowOffset: { width: 0, height: 4 },
-    shadowOpacity: 0.35,
+    shadowOpacity: 0.25,
     shadowRadius: 12,
     elevation: 6,
   },
-  paceLabel: { fontSize: 13, marginBottom: 4 },
-  paceValue: { fontSize: 26, letterSpacing: -0.5 },
   lbsBanner: {
     borderRadius: 20,
     padding: 20,
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "space-between",
-    marginBottom: 16,
-    shadowOffset: { width: 0, height: 4 },
-    shadowOpacity: 0.3,
-    shadowRadius: 12,
-    elevation: 6,
+    overflow: "hidden",
   },
   lbsBannerLeft: { flex: 1 },
   lbsBannerLabel: {
@@ -347,13 +335,46 @@ const styles = StyleSheet.create({
     fontSize: 36,
     color: "#FFFFFF",
     letterSpacing: -1,
+    lineHeight: 42,
   },
   lbsBannerSub: {
     fontSize: 11,
     color: "rgba(255,255,255,0.6)",
     marginTop: 4,
   },
-  lbsBannerIcon: {
-    marginLeft: 16,
+  chartSection: {
+    borderRadius: 20,
+    borderWidth: 1,
+    padding: 18,
+    marginBottom: 16,
+    shadowColor: "#000",
+    shadowOffset: { width: 0, height: 1 },
+    shadowOpacity: 0.06,
+    shadowRadius: 4,
+    elevation: 2,
   },
+  chartTitle: { fontSize: 15, marginBottom: 16 },
+  chart: { flexDirection: "row", alignItems: "flex-end", height: 130 },
+  barGroup: { flex: 1, alignItems: "center" },
+  barValue: { fontSize: 9, height: 14 },
+  barWrapper: { flex: 1, justifyContent: "flex-end", width: "55%" },
+  bar: { width: "100%" },
+  barDay: { fontSize: 10, marginTop: 4 },
+  paceCardShadow: {
+    borderRadius: 20,
+    shadowOffset: { width: 0, height: 4 },
+    shadowOpacity: 0.25,
+    shadowRadius: 12,
+    elevation: 6,
+  },
+  paceCard: {
+    borderRadius: 20,
+    padding: 20,
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignItems: "center",
+    overflow: "hidden",
+  },
+  paceLabel: { fontSize: 13, marginBottom: 4 },
+  paceValue: { fontSize: 26, letterSpacing: -0.5, lineHeight: 32 },
 });
