@@ -240,14 +240,6 @@ export default function TrackScreen() {
               <SummaryStat label="Distance" value={formatDistance(lastSavedSession.distanceMeters)} colors={colors} />
               <SummaryStat label="Calories" value={`${lastSavedSession.calories} kcal`} colors={colors} />
             </View>
-            <Pressable
-              onPress={() => { setShowSummary(false); router.push("/history"); }}
-              style={({ pressed }) => [{ opacity: pressed ? 0.65 : 1, marginTop: 14, alignSelf: "flex-end" }]}
-            >
-              <Text style={[styles.viewHistoryText, { color: colors.accent, fontFamily: "Inter_600SemiBold" }]}>
-                View History →
-              </Text>
-            </Pressable>
           </View>
         )}
       </View>
@@ -480,7 +472,7 @@ const styles = StyleSheet.create({
   },
   summaryTitle: { fontSize: 17, marginLeft: 8 },
   summaryStats: { flexDirection: "row", justifyContent: "space-between" },
-  viewHistoryText: { fontSize: 14 },
+
   controls: {
     alignItems: "center",
     paddingVertical: 14,
