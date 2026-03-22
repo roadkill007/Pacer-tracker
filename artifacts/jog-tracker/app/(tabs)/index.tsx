@@ -431,6 +431,8 @@ const styles = StyleSheet.create({
   timerLabel: {
     fontSize: 12,
     letterSpacing: 2.5,
+    paddingTop: 9,
+    paddingBottom: 0,
   },
   timerText: {
     fontSize: 58,
