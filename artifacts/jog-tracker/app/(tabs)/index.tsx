@@ -16,16 +16,13 @@ import {
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import Colors from "@/constants/colors";
+import { GlassCard } from "@/components/GlassCard";
 import { useJog } from "@/context/JogContext";
 import { useSensors } from "@/hooks/useSensors";
-import {
-  formatDistance,
-  formatDuration,
-  formatSpeed,
-} from "@/utils/format";
+import { formatDistance, formatDuration, formatSpeed } from "@/utils/format";
 
-const PULSE_MIN = 0.97;
-const PULSE_MAX = 1.03;
+const PULSE_MIN = 0.975;
+const PULSE_MAX = 1.025;
 
 export default function TrackScreen() {
   const colorScheme = useColorScheme();
@@ -55,7 +52,11 @@ export default function TrackScreen() {
 
   const pulseAnim = useRef(new Animated.Value(1)).current;
   const pulseRef = useRef<Animated.CompositeAnimation | null>(null);
-  const [lastSavedSession, setLastSavedSession] = useState<null | { calories: number; distanceMeters: number; durationSeconds: number }>(null);
+  const [lastSavedSession, setLastSavedSession] = useState<null | {
+    calories: number;
+    distanceMeters: number;
+    durationSeconds: number;
+  }>(null);
   const [showSummary, setShowSummary] = useState(false);
 
   useEffect(() => {
@@ -64,12 +65,12 @@ export default function TrackScreen() {
         Animated.sequence([
           Animated.timing(pulseAnim, {
             toValue: PULSE_MAX,
-            duration: 600,
+            duration: 800,
             useNativeDriver: true,
           }),
           Animated.timing(pulseAnim, {
             toValue: PULSE_MIN,
-            duration: 600,
+            duration: 800,
             useNativeDriver: true,
           }),
         ])
@@ -79,7 +80,7 @@ export default function TrackScreen() {
       pulseRef.current?.stop();
       Animated.timing(pulseAnim, {
         toValue: 1,
-        duration: 200,
+        duration: 300,
         useNativeDriver: true,
       }).start();
     }
@@ -107,65 +108,114 @@ export default function TrackScreen() {
     setShowSummary(true);
   }, [stopSession]);
 
+  const gradientColors = isDark
+    ? (["#0D1117", "#0F172A", "#1A0A2E"] as const)
+    : (["#BCCDE0", "#C8D6E8", "#D6DFF0"] as const);
+
   const webTopPad = isWeb ? 67 : 0;
   const webBottomPad = isWeb ? 34 : 0;
 
   return (
-    <View style={[styles.container, { backgroundColor: colors.background }]}>
+    <View style={styles.container}>
+      <LinearGradient
+        colors={gradientColors}
+        start={{ x: 0.2, y: 0 }}
+        end={{ x: 0.8, y: 1 }}
+        style={StyleSheet.absoluteFill}
+      />
+
+      {/* Decorative orbs */}
+      <View
+        pointerEvents="none"
+        style={[
+          styles.orb,
+          {
+            top: isWeb ? webTopPad + 60 : insets.top + 60,
+            left: -60,
+            backgroundColor: isDark
+              ? "rgba(120,80,200,0.18)"
+              : "rgba(140,160,220,0.35)",
+            width: 220,
+            height: 220,
+          },
+        ]}
+      />
+      <View
+        pointerEvents="none"
+        style={[
+          styles.orb,
+          {
+            top: isWeb ? webTopPad + 180 : insets.top + 200,
+            right: -80,
+            backgroundColor: isDark
+              ? "rgba(255,94,31,0.12)"
+              : "rgba(255,120,60,0.18)",
+            width: 260,
+            height: 260,
+          },
+        ]}
+      />
+
       <ScrollView
         contentInsetAdjustmentBehavior="automatic"
         showsVerticalScrollIndicator={false}
         contentContainerStyle={[
           styles.scrollContent,
           {
-            paddingTop: isWeb ? webTopPad : insets.top + 16,
-            paddingBottom: isWeb ? webBottomPad + 120 : insets.bottom + 120,
+            paddingTop: isWeb ? webTopPad + 16 : insets.top + 16,
+            paddingBottom: isWeb ? webBottomPad + 130 : insets.bottom + 130,
           },
         ]}
       >
         {/* Header */}
-        <Text style={[styles.header, { color: colors.text, fontFamily: "Inter_700Bold" }]}>
+        <Text style={[styles.header, { fontFamily: "Inter_700Bold" }]}>
           JogTracker
         </Text>
 
         {/* Big Timer */}
-        <Animated.View style={[styles.timerContainer, { transform: [{ scale: pulseAnim }] }]}>
-          <LinearGradient
-            colors={
-              isRunning
-                ? [colors.accent, colors.accentDark]
-                : isPaused
-                ? [colors.surfaceSecondary, colors.surface]
-                : [colors.surface, colors.surfaceSecondary]
-            }
-            style={[styles.timerCard, { shadowColor: colors.cardShadow }]}
+        <Animated.View
+          style={[styles.timerContainer, { transform: [{ scale: pulseAnim }] }]}
+        >
+          <GlassCard
+            intensity={isRunning ? 70 : 50}
+            borderRadius={28}
+            style={styles.timerCard}
           >
-            <Text style={[styles.timerLabel, { color: isRunning ? "rgba(255,255,255,0.7)" : colors.textSecondary, fontFamily: "Inter_500Medium" }]}>
-              {isRunning ? "● RUNNING" : isPaused ? "⏸ PAUSED" : "READY"}
-            </Text>
-            <Text
-              style={[
-                styles.timerText,
-                {
-                  color: isRunning ? "#FFFFFF" : colors.text,
-                  fontFamily: "Inter_700Bold",
-                },
-              ]}
-            >
+            {isRunning && (
+              <LinearGradient
+                colors={["rgba(255,94,31,0.25)", "rgba(255,94,31,0.05)"]}
+                style={StyleSheet.absoluteFill}
+              />
+            )}
+            <View style={styles.timerStatusRow}>
+              {isRunning && (
+                <View style={[styles.liveIndicator, { backgroundColor: "#FF5E1F" }]} />
+              )}
+              <Text
+                style={[
+                  styles.timerLabel,
+                  { fontFamily: "Inter_500Medium", color: colors.textSecondary },
+                ]}
+              >
+                {isRunning ? "RUNNING" : isPaused ? "PAUSED" : "READY"}
+              </Text>
+            </View>
+            <Text style={[styles.timerText, { fontFamily: "Inter_700Bold", color: colors.text }]}>
               {formatDuration(elapsedSeconds)}
             </Text>
-          </LinearGradient>
+          </GlassCard>
         </Animated.View>
 
-        {/* Metrics Row */}
-        <View style={styles.metricsRow}>
+        {/* Metrics Grid */}
+        <View style={styles.metricsGrid}>
           <MetricCard
             icon="speedometer-outline"
             label="Speed"
             value={formatSpeed(currentSpeedKmh)}
             unit="km/h"
             colors={colors}
-            accent
+            isDark={isDark}
+            highlight
           />
           <MetricCard
             icon="footsteps-outline"
@@ -173,16 +223,15 @@ export default function TrackScreen() {
             value={steps.toLocaleString()}
             unit="steps"
             colors={colors}
+            isDark={isDark}
           />
-        </View>
-
-        <View style={styles.metricsRow}>
           <MetricCard
             icon="map-outline"
             label="Distance"
             value={formatDistance(distanceMeters)}
             unit=""
             colors={colors}
+            isDark={isDark}
           />
           <MetricCard
             icon="flame-outline"
@@ -190,57 +239,68 @@ export default function TrackScreen() {
             value={liveCalories.toString()}
             unit="kcal"
             colors={colors}
+            isDark={isDark}
           />
         </View>
 
-        {/* Avg Speed */}
+        {/* Avg Speed strip */}
         {!isIdle && (
-          <View
-            style={[
-              styles.avgCard,
-              { backgroundColor: colors.surface, borderColor: colors.border },
-            ]}
-          >
-            <Ionicons name="analytics-outline" size={20} color={colors.textSecondary} />
+          <GlassCard intensity={40} borderRadius={16} style={styles.avgCard}>
+            <Ionicons name="analytics-outline" size={18} color={colors.textSecondary} />
             <Text style={[styles.avgLabel, { color: colors.textSecondary, fontFamily: "Inter_500Medium" }]}>
               Avg Speed
             </Text>
             <Text style={[styles.avgValue, { color: colors.text, fontFamily: "Inter_700Bold" }]}>
               {formatSpeed(avgSpeedKmh)} km/h
             </Text>
-          </View>
+          </GlassCard>
         )}
 
         {/* Post-Session Summary */}
         {showSummary && lastSavedSession && (
-          <View style={[styles.summaryCard, { backgroundColor: colors.surface, borderColor: colors.accent }]}>
+          <GlassCard intensity={65} borderRadius={22} style={styles.summaryCard}>
             <LinearGradient
-              colors={[colors.accent + "15", colors.accent + "05"]}
+              colors={["rgba(255,94,31,0.2)", "rgba(255,94,31,0.05)"]}
               style={StyleSheet.absoluteFill}
             />
             <View style={styles.summaryHeader}>
-              <Ionicons name="checkmark-circle" size={24} color={colors.accent} />
+              <Ionicons name="checkmark-circle" size={22} color="#FF5E1F" />
               <Text style={[styles.summaryTitle, { color: colors.text, fontFamily: "Inter_700Bold" }]}>
                 Session Saved!
               </Text>
             </View>
             <View style={styles.summaryStats}>
-              <SummaryStat label="Time" value={formatDuration(lastSavedSession.durationSeconds)} colors={colors} />
-              <SummaryStat label="Distance" value={formatDistance(lastSavedSession.distanceMeters)} colors={colors} />
-              <SummaryStat label="Calories" value={`${lastSavedSession.calories} kcal`} colors={colors} />
+              <SummaryStat
+                label="Time"
+                value={formatDuration(lastSavedSession.durationSeconds)}
+                colors={colors}
+              />
+              <SummaryStat
+                label="Distance"
+                value={formatDistance(lastSavedSession.distanceMeters)}
+                colors={colors}
+              />
+              <SummaryStat
+                label="Calories"
+                value={`${lastSavedSession.calories} kcal`}
+                colors={colors}
+              />
             </View>
             <Pressable
               onPress={() => {
                 setShowSummary(false);
                 router.push("/history");
               }}
-              style={({ pressed }) => [styles.viewHistoryBtn, { opacity: pressed ? 0.7 : 1 }]}
+              style={({ pressed }) => [
+                styles.viewHistoryBtn,
+                { opacity: pressed ? 0.65 : 1 },
+              ]}
             >
-              <Text style={[styles.viewHistoryText, { color: colors.accent, fontFamily: "Inter_600SemiBold" }]}>
+              <Text style={[styles.viewHistoryText, { fontFamily: "Inter_600SemiBold" }]}>
                 View History →
               </Text>
             </Pressable>
-          </View>
+          </GlassCard>
         )}
       </ScrollView>
 
@@ -250,17 +310,28 @@ export default function TrackScreen() {
           styles.controls,
           {
             paddingBottom: isWeb ? webBottomPad + 84 : insets.bottom + 100,
-            backgroundColor: "transparent",
           },
         ]}
       >
         {isIdle && (
           <Pressable
             onPress={handleStart}
-            style={({ pressed }) => [styles.startBtn, { backgroundColor: colors.accent, opacity: pressed ? 0.88 : 1 }]}
+            style={({ pressed }) => [
+              styles.startBtn,
+              { opacity: pressed ? 0.85 : 1 },
+            ]}
           >
-            <Ionicons name="play" size={28} color="#fff" />
-            <Text style={[styles.btnText, { fontFamily: "Inter_700Bold" }]}>Start</Text>
+            <LinearGradient
+              colors={["#FF7A45", "#FF5E1F", "#E04A10"]}
+              start={{ x: 0, y: 0 }}
+              end={{ x: 1, y: 1 }}
+              style={styles.startBtnInner}
+            >
+              <Ionicons name="play" size={26} color="#fff" />
+              <Text style={[styles.btnText, { fontFamily: "Inter_700Bold" }]}>
+                Start
+              </Text>
+            </LinearGradient>
           </Pressable>
         )}
 
@@ -268,22 +339,34 @@ export default function TrackScreen() {
           <View style={styles.runningControls}>
             <Pressable
               onPress={handlePause}
-              style={({ pressed }) => [
-                styles.secondaryBtn,
-                { backgroundColor: colors.surface, borderColor: colors.border, opacity: pressed ? 0.7 : 1 },
-              ]}
+              style={({ pressed }) => [{ opacity: pressed ? 0.7 : 1 }]}
             >
-              <Ionicons name="pause" size={24} color={colors.text} />
+              <GlassCard
+                intensity={60}
+                borderRadius={50}
+                style={styles.iconBtn}
+              >
+                <Ionicons name="pause" size={24} color={colors.text} />
+              </GlassCard>
             </Pressable>
             <Pressable
               onPress={handleStop}
               style={({ pressed }) => [
                 styles.stopBtn,
-                { backgroundColor: "#EF4444", opacity: pressed ? 0.85 : 1 },
+                { opacity: pressed ? 0.85 : 1 },
               ]}
             >
-              <Ionicons name="stop" size={24} color="#fff" />
-              <Text style={[styles.btnText, { fontFamily: "Inter_700Bold" }]}>Stop</Text>
+              <LinearGradient
+                colors={["#F87171", "#EF4444", "#DC2626"]}
+                start={{ x: 0, y: 0 }}
+                end={{ x: 1, y: 1 }}
+                style={styles.startBtnInner}
+              >
+                <Ionicons name="stop" size={22} color="#fff" />
+                <Text style={[styles.btnText, { fontFamily: "Inter_700Bold" }]}>
+                  Stop
+                </Text>
+              </LinearGradient>
             </Pressable>
           </View>
         )}
@@ -292,19 +375,34 @@ export default function TrackScreen() {
           <View style={styles.runningControls}>
             <Pressable
               onPress={handleStart}
-              style={({ pressed }) => [styles.startBtn, { backgroundColor: colors.accent, opacity: pressed ? 0.88 : 1 }]}
+              style={({ pressed }) => [
+                styles.startBtn,
+                { opacity: pressed ? 0.85 : 1 },
+              ]}
             >
-              <Ionicons name="play" size={24} color="#fff" />
-              <Text style={[styles.btnText, { fontFamily: "Inter_700Bold" }]}>Resume</Text>
+              <LinearGradient
+                colors={["#FF7A45", "#FF5E1F", "#E04A10"]}
+                start={{ x: 0, y: 0 }}
+                end={{ x: 1, y: 1 }}
+                style={styles.startBtnInner}
+              >
+                <Ionicons name="play" size={22} color="#fff" />
+                <Text style={[styles.btnText, { fontFamily: "Inter_700Bold" }]}>
+                  Resume
+                </Text>
+              </LinearGradient>
             </Pressable>
             <Pressable
               onPress={handleStop}
-              style={({ pressed }) => [
-                styles.secondaryBtn,
-                { backgroundColor: "#EF4444", borderColor: "#EF4444", opacity: pressed ? 0.85 : 1 },
-              ]}
+              style={({ pressed }) => [{ opacity: pressed ? 0.7 : 1 }]}
             >
-              <Ionicons name="stop" size={24} color="#fff" />
+              <GlassCard
+                intensity={60}
+                borderRadius={50}
+                style={[styles.iconBtn, { borderColor: "rgba(239,68,68,0.5)" }]}
+              >
+                <Ionicons name="stop" size={24} color="#EF4444" />
+              </GlassCard>
             </Pressable>
           </View>
         )}
@@ -319,38 +417,70 @@ function MetricCard({
   value,
   unit,
   colors,
-  accent,
+  isDark,
+  highlight,
 }: {
   icon: keyof typeof Ionicons.glyphMap;
   label: string;
   value: string;
   unit: string;
   colors: typeof Colors.light;
-  accent?: boolean;
+  isDark: boolean;
+  highlight?: boolean;
 }) {
   return (
-    <View
+    <GlassCard
+      intensity={highlight ? 65 : 45}
+      borderRadius={18}
       style={[
         styles.metricCard,
-        {
-          backgroundColor: colors.surface,
-          borderColor: accent ? colors.accent + "40" : colors.border,
-        },
+        highlight && { borderColor: "rgba(255,94,31,0.45)" },
       ]}
     >
-      <Ionicons name={icon} size={20} color={accent ? colors.accent : colors.textSecondary} />
-      <Text style={[styles.metricLabel, { color: colors.textSecondary, fontFamily: "Inter_500Medium" }]}>
+      {highlight && (
+        <LinearGradient
+          colors={["rgba(255,94,31,0.18)", "rgba(255,94,31,0.04)"]}
+          style={StyleSheet.absoluteFill}
+        />
+      )}
+      <Ionicons
+        name={icon}
+        size={20}
+        color={highlight ? "#FF5E1F" : colors.textSecondary}
+      />
+      <Text
+        style={[
+          styles.metricLabel,
+          {
+            color: colors.textSecondary,
+            fontFamily: "Inter_500Medium",
+          },
+        ]}
+      >
         {label}
       </Text>
-      <Text style={[styles.metricValue, { color: accent ? colors.accent : colors.text, fontFamily: "Inter_700Bold" }]}>
+      <Text
+        style={[
+          styles.metricValue,
+          {
+            color: highlight ? "#FF5E1F" : colors.text,
+            fontFamily: "Inter_700Bold",
+          },
+        ]}
+      >
         {value}
       </Text>
       {unit ? (
-        <Text style={[styles.metricUnit, { color: colors.textTertiary, fontFamily: "Inter_400Regular" }]}>
+        <Text
+          style={[
+            styles.metricUnit,
+            { color: colors.textTertiary, fontFamily: "Inter_400Regular" },
+          ]}
+        >
           {unit}
         </Text>
       ) : null}
-    </View>
+    </GlassCard>
   );
 }
 
@@ -365,10 +495,20 @@ function SummaryStat({
 }) {
   return (
     <View style={styles.summaryStat}>
-      <Text style={[styles.summaryStatLabel, { color: colors.textSecondary, fontFamily: "Inter_500Medium" }]}>
+      <Text
+        style={[
+          styles.summaryStatLabel,
+          { color: colors.textSecondary, fontFamily: "Inter_500Medium" },
+        ]}
+      >
         {label}
       </Text>
-      <Text style={[styles.summaryStatValue, { color: colors.text, fontFamily: "Inter_700Bold" }]}>
+      <Text
+        style={[
+          styles.summaryStatValue,
+          { color: colors.text, fontFamily: "Inter_700Bold" },
+        ]}
+      >
         {value}
       </Text>
     </View>
@@ -377,50 +517,64 @@ function SummaryStat({
 
 const styles = StyleSheet.create({
   container: { flex: 1 },
-  scrollContent: { paddingHorizontal: 20 },
+  orb: {
+    position: "absolute",
+    borderRadius: 999,
+  },
+  scrollContent: {
+    paddingHorizontal: 20,
+  },
   header: {
     fontSize: 28,
-    marginBottom: 24,
+    color: "#FFFFFF",
+    marginBottom: 22,
+    letterSpacing: -0.5,
   },
   timerContainer: {
-    marginBottom: 20,
+    marginBottom: 18,
   },
   timerCard: {
-    borderRadius: 24,
     padding: 32,
     alignItems: "center",
-    shadowOffset: { width: 0, height: 4 },
-    shadowOpacity: 0.15,
-    shadowRadius: 12,
-    elevation: 4,
+  },
+  timerStatusRow: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 8,
+    marginBottom: 10,
+  },
+  liveIndicator: {
+    width: 8,
+    height: 8,
+    borderRadius: 4,
   },
   timerLabel: {
     fontSize: 12,
-    letterSpacing: 2,
-    marginBottom: 8,
+    letterSpacing: 2.5,
   },
   timerText: {
-    fontSize: 56,
+    fontSize: 58,
     letterSpacing: -2,
   },
-  metricsRow: {
+  metricsGrid: {
     flexDirection: "row",
+    flexWrap: "wrap",
     gap: 12,
     marginBottom: 12,
   },
   metricCard: {
-    flex: 1,
-    borderRadius: 16,
+    width: "47.5%",
     padding: 16,
-    borderWidth: 1,
     gap: 4,
+    overflow: "hidden",
   },
   metricLabel: {
     fontSize: 12,
     marginTop: 4,
   },
   metricValue: {
-    fontSize: 22,
+    fontSize: 24,
+    marginTop: 2,
   },
   metricUnit: {
     fontSize: 11,
@@ -429,10 +583,9 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     alignItems: "center",
     gap: 10,
-    borderRadius: 14,
-    padding: 16,
-    borderWidth: 1,
+    padding: 14,
     marginTop: 4,
+    marginBottom: 4,
   },
   avgLabel: {
     flex: 1,
@@ -440,12 +593,11 @@ const styles = StyleSheet.create({
   },
   avgValue: {
     fontSize: 16,
+    color: "#FFFFFF",
   },
   summaryCard: {
-    borderRadius: 18,
     padding: 20,
     marginTop: 16,
-    borderWidth: 1.5,
     overflow: "hidden",
   },
   summaryHeader: {
@@ -455,7 +607,7 @@ const styles = StyleSheet.create({
     marginBottom: 16,
   },
   summaryTitle: {
-    fontSize: 18,
+    fontSize: 17,
   },
   summaryStats: {
     flexDirection: "row",
@@ -470,14 +622,15 @@ const styles = StyleSheet.create({
     marginBottom: 4,
   },
   summaryStatValue: {
-    fontSize: 15,
+    fontSize: 14,
   },
   viewHistoryBtn: {
-    marginTop: 16,
+    marginTop: 14,
     alignSelf: "flex-end",
   },
   viewHistoryText: {
     fontSize: 14,
+    color: "#FF5E1F",
   },
   controls: {
     position: "absolute",
@@ -486,7 +639,8 @@ const styles = StyleSheet.create({
     right: 0,
     alignItems: "center",
   },
-  startBtn: {
+  startBtn: {},
+  startBtnInner: {
     flexDirection: "row",
     alignItems: "center",
     gap: 10,
@@ -494,23 +648,18 @@ const styles = StyleSheet.create({
     paddingHorizontal: 48,
     borderRadius: 50,
     shadowColor: "#FF5E1F",
-    shadowOffset: { width: 0, height: 4 },
-    shadowOpacity: 0.4,
-    shadowRadius: 12,
-    elevation: 6,
+    shadowOffset: { width: 0, height: 8 },
+    shadowOpacity: 0.5,
+    shadowRadius: 16,
+    elevation: 8,
   },
-  stopBtn: {
-    flexDirection: "row",
-    alignItems: "center",
-    gap: 8,
-    paddingVertical: 18,
-    paddingHorizontal: 32,
-    borderRadius: 50,
-  },
-  secondaryBtn: {
+  stopBtn: {},
+  iconBtn: {
     padding: 18,
-    borderRadius: 50,
-    borderWidth: 1.5,
+    width: 60,
+    height: 60,
+    alignItems: "center",
+    justifyContent: "center",
   },
   runningControls: {
     flexDirection: "row",
@@ -520,5 +669,6 @@ const styles = StyleSheet.create({
   btnText: {
     fontSize: 18,
     color: "#fff",
+    letterSpacing: -0.2,
   },
 });
