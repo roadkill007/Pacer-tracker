@@ -492,7 +492,7 @@ const styles = StyleSheet.create({
   viewHistoryText: { fontSize: 14 },
   controls: {
     alignItems: "center",
-    paddingVertical: 16,
+    paddingVertical: 1,
   },
   startBtnInner: {
     flexDirection: "row",
