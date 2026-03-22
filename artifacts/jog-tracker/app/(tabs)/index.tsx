@@ -1,4 +1,4 @@
-import { Ionicons } from "@expo/vector-icons";
+import AppIcon from "@/components/AppIcon";
 import * as Haptics from "expo-haptics";
 import { LinearGradient } from "expo-linear-gradient";
 import { router } from "expo-router";
@@ -210,7 +210,7 @@ export default function TrackScreen() {
               },
             ]}
           >
-            <Ionicons name="analytics-outline" size={18} color={colors.textSecondary} />
+            <AppIcon name="analytics-outline" size={18} color={colors.textSecondary} />
             <Text style={[styles.avgLabel, { color: colors.textSecondary, fontFamily: "Inter_500Medium" }]}>
               Avg Speed
             </Text>
@@ -233,7 +233,7 @@ export default function TrackScreen() {
             ]}
           >
             <View style={styles.summaryHeader}>
-              <Ionicons name="checkmark-circle" size={22} color={colors.accent} />
+              <AppIcon name="checkmark-circle" size={22} color={colors.accent} />
               <Text style={[styles.summaryTitle, { color: colors.text, fontFamily: "Inter_700Bold" }]}>
                 Session Saved!
               </Text>
@@ -268,7 +268,7 @@ export default function TrackScreen() {
               end={{ x: 1, y: 1 }}
               style={styles.startBtnInner}
             >
-              <Ionicons name="play" size={26} color="#fff" />
+              <AppIcon name="play" size={26} color="#fff" />
               <Text style={[styles.btnText, { fontFamily: "Inter_700Bold" }]}>Start</Text>
             </LinearGradient>
           </Pressable>
@@ -283,7 +283,7 @@ export default function TrackScreen() {
                 { backgroundColor: colors.surface, borderColor: colors.border, opacity: pressed ? 0.7 : 1 },
               ]}
             >
-              <Ionicons name="pause" size={24} color={colors.text} />
+              <AppIcon name="pause" size={24} color={colors.text} />
             </Pressable>
             <Pressable
               onPress={handleStop}
@@ -295,7 +295,7 @@ export default function TrackScreen() {
                 end={{ x: 1, y: 1 }}
                 style={styles.startBtnInner}
               >
-                <Ionicons name="stop" size={22} color="#fff" />
+                <AppIcon name="stop" size={22} color="#fff" />
                 <Text style={[styles.btnText, { fontFamily: "Inter_700Bold" }]}>Stop</Text>
               </LinearGradient>
             </Pressable>
@@ -314,7 +314,7 @@ export default function TrackScreen() {
                 end={{ x: 1, y: 1 }}
                 style={styles.startBtnInner}
               >
-                <Ionicons name="play" size={22} color="#fff" />
+                <AppIcon name="play" size={22} color="#fff" />
                 <Text style={[styles.btnText, { fontFamily: "Inter_700Bold" }]}>Resume</Text>
               </LinearGradient>
             </Pressable>
@@ -325,7 +325,7 @@ export default function TrackScreen() {
                 { backgroundColor: "#FEE2E2", borderColor: "#FECACA", opacity: pressed ? 0.7 : 1 },
               ]}
             >
-              <Ionicons name="stop" size={24} color="#EF4444" />
+              <AppIcon name="stop" size={24} color="#EF4444" />
             </Pressable>
           </View>
         )}
@@ -342,7 +342,7 @@ function MetricCard({
   colors,
   highlight,
 }: {
-  icon: keyof typeof Ionicons.glyphMap;
+  icon: string;
   label: string;
   value: string;
   unit: string;
@@ -360,7 +360,7 @@ function MetricCard({
         },
       ]}
     >
-      <Ionicons name={icon} size={20} color={highlight ? colors.accent : colors.textSecondary} />
+      <AppIcon name={icon as any} size={20} color={highlight ? colors.accent : colors.textSecondary} />
       <Text style={[styles.metricLabel, { color: colors.textSecondary, fontFamily: "Inter_500Medium" }]}>
         {label}
       </Text>

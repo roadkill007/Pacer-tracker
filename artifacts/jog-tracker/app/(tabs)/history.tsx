@@ -1,4 +1,4 @@
-import { Ionicons } from "@expo/vector-icons";
+import AppIcon from "@/components/AppIcon";
 import * as Haptics from "expo-haptics";
 import { LinearGradient } from "expo-linear-gradient";
 import React, { useMemo, useState } from "react";
@@ -94,7 +94,7 @@ export default function HistoryScreen() {
           </Text>
           <View style={styles.emptyCenter}>
             <View style={[styles.emptyIconContainer, { backgroundColor: colors.surface, borderColor: colors.border }]}>
-              <Ionicons name="trail-sign-outline" size={36} color={colors.textSecondary} />
+              <AppIcon name="trail-sign-outline" size={36} color={colors.textSecondary} />
             </View>
             <Text style={[styles.emptyTitle, { color: colors.text, fontFamily: "Inter_600SemiBold" }]}>
               No runs yet
@@ -168,7 +168,7 @@ export default function HistoryScreen() {
                     colors={["#3B82F6", "#2563EB"]}
                     style={styles.sessionIcon}
                   >
-                    <Ionicons name="fitness" size={17} color="#fff" />
+                    <AppIcon name="fitness" size={17} color="#fff" />
                   </LinearGradient>
                   <View style={styles.cardHeaderText}>
                     <Text style={[styles.sessionTime, { color: colors.text, fontFamily: "Inter_600SemiBold" }]}>
@@ -182,11 +182,7 @@ export default function HistoryScreen() {
                     <Text style={[styles.duration, { color: colors.text, fontFamily: "Inter_700Bold" }]}>
                       {formatDuration(s.durationSeconds)}
                     </Text>
-                    <Ionicons
-                      name={isExpanded ? "chevron-up" : "chevron-down"}
-                      size={14}
-                      color={colors.textTertiary}
-                    />
+                    <Text style={{ fontSize: 10, color: colors.textTertiary }}>{isExpanded ? "▲" : "▼"}</Text>
                   </View>
                 </View>
 
@@ -215,7 +211,7 @@ export default function HistoryScreen() {
                       onPress={() => handleDelete(s)}
                       style={({ pressed }) => [styles.deleteBtn, { opacity: pressed ? 0.65 : 1 }]}
                     >
-                      <Ionicons name="trash-outline" size={14} color="#EF4444" />
+                      <AppIcon name="trash-outline" size={14} color="#EF4444" />
                       <Text style={[styles.deleteBtnText, { fontFamily: "Inter_500Medium" }]}>
                         Delete
                       </Text>
@@ -265,14 +261,14 @@ function DetailRow({
   value,
   colors,
 }: {
-  icon: keyof typeof Ionicons.glyphMap;
+  icon: string;
   label: string;
   value: string;
   colors: typeof Colors.light;
 }) {
   return (
     <View style={styles.detailRow}>
-      <Ionicons name={icon} size={15} color={colors.textSecondary} />
+      <AppIcon name={icon as any} size={15} color={colors.textSecondary} />
       <Text style={[styles.detailLabel, { color: colors.textSecondary, fontFamily: "Inter_500Medium" }]}>
         {label}
       </Text>

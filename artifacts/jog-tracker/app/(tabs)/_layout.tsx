@@ -1,8 +1,8 @@
 import { Tabs } from "expo-router";
-import { Ionicons } from "@expo/vector-icons";
 import React from "react";
 import { Platform, useColorScheme } from "react-native";
 import Colors from "@/constants/colors";
+import AppIcon from "@/components/AppIcon";
 
 export default function TabLayout() {
   const colorScheme = useColorScheme();
@@ -30,7 +30,7 @@ export default function TabLayout() {
         options={{
           title: "Track",
           tabBarIcon: ({ color, size }) => (
-            <Ionicons name="fitness" size={size} color={color} />
+            <AppIcon name="fitness" size={size} color={color} />
           ),
         }}
       />
@@ -39,7 +39,7 @@ export default function TabLayout() {
         options={{
           title: "Dashboard",
           tabBarIcon: ({ color, size }) => (
-            <Ionicons name="bar-chart" size={size} color={color} />
+            <AppIcon name="bar-chart" size={size} color={color} />
           ),
         }}
       />
@@ -48,7 +48,7 @@ export default function TabLayout() {
         options={{
           title: "History",
           tabBarIcon: ({ color, size }) => (
-            <Ionicons name="time" size={size} color={color} />
+            <AppIcon name="time" size={size} color={color} />
           ),
         }}
       />
