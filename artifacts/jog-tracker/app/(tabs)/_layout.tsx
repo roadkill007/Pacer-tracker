@@ -1,47 +1,28 @@
-import { BlurView } from "expo-blur";
 import { Tabs } from "expo-router";
 import { Ionicons } from "@expo/vector-icons";
 import React from "react";
-import { Platform, StyleSheet, useColorScheme } from "react-native";
+import { Platform, useColorScheme } from "react-native";
+import Colors from "@/constants/colors";
 
 export default function TabLayout() {
   const colorScheme = useColorScheme();
   const isDark = colorScheme === "dark";
+  const colors = isDark ? Colors.dark : Colors.light;
   const isWeb = Platform.OS === "web";
-
-  const activeColor = "#FF5E1F";
-  const inactiveColor = isDark
-    ? "rgba(255,255,255,0.38)"
-    : "rgba(255,255,255,0.55)";
 
   return (
     <Tabs
       screenOptions={{
-        tabBarActiveTintColor: activeColor,
-        tabBarInactiveTintColor: inactiveColor,
+        tabBarActiveTintColor: colors.accent,
+        tabBarInactiveTintColor: colors.tabIconDefault,
         headerShown: false,
         tabBarStyle: {
-          position: "absolute",
-          backgroundColor: "transparent",
-          borderTopWidth: 0,
+          backgroundColor: colors.surface,
+          borderTopColor: colors.border,
+          borderTopWidth: 1,
           elevation: 0,
           ...(isWeb ? { height: 84 } : {}),
         },
-        tabBarBackground: () => (
-          <BlurView
-            intensity={isDark ? 72 : 62}
-            tint={isDark ? "dark" : "light"}
-            style={[
-              StyleSheet.absoluteFill,
-              {
-                borderTopWidth: 1,
-                borderTopColor: isDark
-                  ? "rgba(255,255,255,0.1)"
-                  : "rgba(255,255,255,0.4)",
-              },
-            ]}
-          />
-        ),
       }}
     >
       <Tabs.Screen
