@@ -136,7 +136,7 @@ export default function TrackScreen() {
                 styles.timerLabel,
                 {
                   fontFamily: "Inter_500Medium",
-                  color: isRunning ? "rgba(255,255,255,0.8)" : "#6b7280",
+                  color: isRunning ? "rgba(255,255,255,0.8)" : colors.textSecondary,
                 },
               ]}
             >
@@ -352,14 +352,14 @@ function MetricCard({
       <View
         style={[
           styles.metricCard,
-          { backgroundColor: "#ffffff", borderColor: colors.border },
+          { backgroundColor: colors.surface, borderColor: colors.border },
         ]}
       >
-        <Ionicons name={icon} size={20} color={highlight ? colors.accent : "#6b7280"} />
-        <Text style={[styles.metricLabel, { color: "#6b7280", fontFamily: "Inter_500Medium" }]}>
+        <Ionicons name={icon} size={20} color={highlight ? colors.accent : colors.textSecondary} />
+        <Text style={[styles.metricLabel, { color: colors.textSecondary, fontFamily: "Inter_500Medium" }]}>
           {label}
         </Text>
-        <Text style={[styles.metricValue, { color: "#0f0f0f", fontFamily: "Inter_700Bold" }]}>
+        <Text style={[styles.metricValue, { color: colors.text, fontFamily: "Inter_700Bold" }]}>
           {value}
         </Text>
         {unit ? (
