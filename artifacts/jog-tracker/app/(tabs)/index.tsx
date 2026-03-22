@@ -223,7 +223,7 @@ export default function TrackScreen() {
               styles.summaryCard,
               {
                 backgroundColor: colors.surface,
-                borderColor: colors.accent + "50",
+                borderColor: "#e5e9f0",
               },
             ]}
           >
