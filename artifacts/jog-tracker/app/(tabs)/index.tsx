@@ -168,7 +168,7 @@ export default function TrackScreen() {
         ]}
       >
         {/* Header */}
-        <Text style={[styles.header, { fontFamily: "Inter_700Bold" }]}>
+        <Text style={[styles.header, { fontFamily: "Inter_700Bold", color: colors.text }]}>
           JogTracker
         </Text>
 
@@ -526,7 +526,6 @@ const styles = StyleSheet.create({
   },
   header: {
     fontSize: 28,
-    color: "#FFFFFF",
     marginBottom: 22,
     letterSpacing: -0.5,
   },

@@ -4,10 +4,10 @@ const accentDark = "#E04A10";
 
 export default {
   light: {
-    text: "#FFFFFF",
+    text: "#1A1A2E",
     textPrimary: "#1A1A2E",
-    textSecondary: "rgba(255,255,255,0.72)",
-    textTertiary: "rgba(255,255,255,0.45)",
+    textSecondary: "rgba(20,20,46,0.6)",
+    textTertiary: "rgba(20,20,46,0.38)",
     background: "#C9D6E8",
     gradientStart: "#C2CDE0",
     gradientMid: "#D0DAEA",
@@ -24,13 +24,13 @@ export default {
     accent,
     accentLight,
     accentDark,
-    tabIconDefault: "rgba(255,255,255,0.5)",
+    tabIconDefault: "rgba(20,20,46,0.35)",
     tabIconSelected: accent,
-    green: "#34D399",
-    blue: "#60A5FA",
-    purple: "#A78BFA",
-    cardShadow: "rgba(100,120,180,0.18)",
-    shadow: "rgba(80,100,160,0.22)",
+    green: "#10B981",
+    blue: "#3B82F6",
+    purple: "#8B5CF6",
+    cardShadow: "rgba(100,120,180,0.14)",
+    shadow: "rgba(80,100,160,0.18)",
   },
   dark: {
     text: "#FFFFFF",

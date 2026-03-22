@@ -24,13 +24,11 @@ function generateId(): string {
 
 function estimateCalories(
   durationSeconds: number,
-  steps: number,
+  _steps: number,
   avgSpeedKmh: number
 ): number {
-  const durationMin = durationSeconds / 60;
-  const MET = avgSpeedKmh < 6 ? 6 : avgSpeedKmh < 9 ? 8.3 : 11.5;
-  const weightKg = 70;
-  return Math.round(MET * weightKg * (durationMin / 60));
+  const durationHours = durationSeconds / 3600;
+  return Math.round(avgSpeedKmh * durationHours * 62.1);
 }
 
 function useJogContextValue() {

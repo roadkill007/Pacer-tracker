@@ -113,7 +113,7 @@ export default function DashboardScreen() {
           },
         ]}
       >
-        <Text style={[styles.header, { fontFamily: "Inter_700Bold" }]}>
+        <Text style={[styles.header, { fontFamily: "Inter_700Bold", color: colors.text }]}>
           Dashboard
         </Text>
 
@@ -422,7 +422,6 @@ const styles = StyleSheet.create({
   scrollContent: { paddingHorizontal: 20 },
   header: {
     fontSize: 28,
-    color: "#FFFFFF",
     marginBottom: 20,
     letterSpacing: -0.5,
   },

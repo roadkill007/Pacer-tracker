@@ -99,7 +99,7 @@ export default function HistoryScreen() {
             },
           ]}
         >
-          <Text style={[styles.header, { fontFamily: "Inter_700Bold" }]}>
+          <Text style={[styles.header, { fontFamily: "Inter_700Bold", color: colors.text }]}>
             History
           </Text>
           <View style={styles.emptyCenter}>
@@ -168,7 +168,7 @@ export default function HistoryScreen() {
           paddingHorizontal: 20,
         }}
         ListHeaderComponent={
-          <Text style={[styles.header, { fontFamily: "Inter_700Bold" }]}>
+          <Text style={[styles.header, { fontFamily: "Inter_700Bold", color: colors.text }]}>
             History
           </Text>
         }
@@ -437,7 +437,6 @@ const styles = StyleSheet.create({
   },
   header: {
     fontSize: 28,
-    color: "#FFFFFF",
     marginBottom: 20,
     letterSpacing: -0.5,
   },
