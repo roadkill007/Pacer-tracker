@@ -256,7 +256,11 @@ export default function TrackScreen() {
       <View
         style={[
           styles.controls,
-          { paddingBottom: isWeb ? webBottomPad + 84 : insets.bottom + 100 },
+          {
+            paddingBottom: isWeb ? webBottomPad + 84 : insets.bottom + 100,
+            backgroundColor: colors.background,
+            borderTopColor: colors.border,
+          },
         ]}
       >
         {isIdle && (
@@ -497,6 +501,8 @@ const styles = StyleSheet.create({
     left: 0,
     right: 0,
     alignItems: "center",
+    paddingTop: 16,
+    borderTopWidth: StyleSheet.hairlineWidth,
   },
   startBtnInner: {
     flexDirection: "row",
