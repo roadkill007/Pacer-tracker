@@ -254,16 +254,7 @@ export default function TrackScreen() {
       </ScrollView>
 
       {/* Controls */}
-      <View
-        style={[
-          styles.controls,
-          {
-            paddingBottom: 1,
-            backgroundColor: colors.background,
-            borderTopColor: colors.border,
-          },
-        ]}
-      >
+      <View style={styles.controls}>
         {isIdle && (
           <Pressable
             onPress={handleStart}
@@ -501,8 +492,7 @@ const styles = StyleSheet.create({
   viewHistoryText: { fontSize: 14 },
   controls: {
     alignItems: "center",
-    paddingTop: 1,
-    borderTopWidth: StyleSheet.hairlineWidth,
+    paddingVertical: 16,
   },
   startBtnInner: {
     flexDirection: "row",
