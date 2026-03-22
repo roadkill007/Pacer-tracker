@@ -224,8 +224,8 @@ export default function TrackScreen() {
               {
                 backgroundColor: colors.surface,
                 borderColor: "#e5e9f0",
-                paddingTop: 5,
-                paddingBottom: 5,
+                paddingTop: 16,
+                paddingBottom: 16,
               },
             ]}
           >
