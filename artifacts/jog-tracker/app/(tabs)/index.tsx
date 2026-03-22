@@ -354,8 +354,8 @@ function MetricCard({
       style={[
         styles.metricCard,
         {
-          backgroundColor: highlight ? colors.accent + "10" : colors.surface,
-          borderColor: highlight ? colors.accent + "35" : colors.border,
+          backgroundColor: "#ffffff",
+          borderColor: "transparent",
           shadowColor: colors.cardShadow,
         },
       ]}
