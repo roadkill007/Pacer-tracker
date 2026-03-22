@@ -435,8 +435,10 @@ const styles = StyleSheet.create({
     paddingBottom: 0,
   },
   timerText: {
-    fontSize: 58,
+    fontSize: 53,
     letterSpacing: -2,
+    marginTop: -5,
+    marginBottom: -5,
   },
   metricsGrid: {
     flexDirection: "row",
