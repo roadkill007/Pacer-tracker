@@ -113,7 +113,7 @@ export default function TrackScreen() {
         ]}
       >
         <Text style={[styles.header, { color: colors.text, fontFamily: "Inter_700Bold" }]}>
-          JogTracker
+          Pacer
         </Text>
 
         {/* Timer Card */}
@@ -408,9 +408,11 @@ const styles = StyleSheet.create({
   container: { flex: 1 },
   scrollContent: { paddingHorizontal: 20 },
   header: {
-    fontSize: 28,
+    fontSize: 23,
     marginBottom: 22,
     letterSpacing: -0.5,
+    fontWeight: "bold",
+    textAlign: "center",
   },
   timerCard: {
     borderRadius: 24,
