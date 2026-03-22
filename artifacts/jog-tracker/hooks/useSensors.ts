@@ -1,9 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Platform } from "react-native";
-import {
-  Accelerometer,
-  Pedometer,
-} from "expo-sensors";
+import { Pedometer } from "expo-sensors";
 import * as Location from "expo-location";
 import { useJog } from "@/context/JogContext";
 
@@ -31,7 +28,6 @@ export function useSensors(active: boolean) {
     "undetermined" | "granted" | "denied"
   >("undetermined");
 
-  const accelDataRef = useRef({ x: 0, y: 0, z: 0 });
   const stepsRef = useRef(0);
   const speedHistoryRef = useRef<number[]>([]);
   const lastLocationRef = useRef<{ lat: number; lon: number } | null>(null);
@@ -40,7 +36,6 @@ export function useSensors(active: boolean) {
 
   useEffect(() => {
     let pedometerSub: ReturnType<typeof Pedometer.watchStepCount> | null = null;
-    let accelSub: ReturnType<typeof Accelerometer.addListener> | null = null;
     let locationSub: Location.LocationSubscription | null = null;
 
     async function setup() {
@@ -54,10 +49,7 @@ export function useSensors(active: boolean) {
       const locationGranted = locationPerm?.status === "granted";
 
       // Check sensor availability
-      const [pedometerAvailable, accelAvailable] = await Promise.all([
-        Pedometer.isAvailableAsync().catch(() => false),
-        Accelerometer.isAvailableAsync().catch(() => false),
-      ]);
+      const pedometerAvailable = await Pedometer.isAvailableAsync().catch(() => false);
 
       if (pedometerAvailable) {
         try {
@@ -135,34 +127,12 @@ export function useSensors(active: boolean) {
           });
         } catch {}
       }
-
-      // Accelerometer for speed when no GPS speed available
-      if (accelAvailable && !locationGranted) {
-        Accelerometer.setUpdateInterval(500);
-        accelSub = Accelerometer.addListener((data) => {
-          accelDataRef.current = data;
-          const mag = Math.sqrt(data.x ** 2 + data.y ** 2 + data.z ** 2);
-          const netAccel = Math.max(0, mag - 1);
-          const speedMs = netAccel * 2.2;
-          const speedKmh = Math.min(speedMs * 3.6, 25);
-
-          speedHistoryRef.current.push(speedKmh);
-          if (speedHistoryRef.current.length > 5) speedHistoryRef.current.shift();
-
-          const smoothed =
-            speedHistoryRef.current.reduce((a, b) => a + b, 0) /
-            speedHistoryRef.current.length;
-
-          updateSensorData({ speedKmh: parseFloat(smoothed.toFixed(1)) });
-        });
-      }
     }
 
     setup();
 
     return () => {
       pedometerSub?.remove();
-      accelSub?.remove();
       locationSub?.remove();
     };
   }, [active]);
