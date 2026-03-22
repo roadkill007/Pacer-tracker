@@ -164,7 +164,6 @@ export default function TrackScreen() {
             value={formatSpeed(currentSpeedKmh)}
             unit="km/h"
             colors={colors}
-            highlight
           />
           <MetricCard
             icon="footsteps-outline"

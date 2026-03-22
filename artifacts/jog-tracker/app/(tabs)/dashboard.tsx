@@ -113,7 +113,7 @@ export default function DashboardScreen() {
               <StatCard icon="map-outline" label="Distance" value={formatDistance(activeStats.totalDistanceMeters)} colors={colors} />
             </View>
             <View style={styles.statsRow}>
-              <StatCard icon="flame-outline" label="Calories" value={`${activeStats.totalCalories}`} unit="kcal" colors={colors} highlight />
+              <StatCard icon="flame-outline" label="Calories" value={`${activeStats.totalCalories}`} unit="kcal" colors={colors} />
               <StatCard icon="footsteps-outline" label="Steps" value={activeStats.totalSteps.toLocaleString()} colors={colors} />
             </View>
             <View style={styles.statsRow}>
