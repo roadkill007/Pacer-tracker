@@ -39,7 +39,6 @@ export default function TrackScreen() {
     elapsedSeconds,
     steps,
     distanceMeters,
-    currentSpeedKmh,
     avgSpeedKmh,
     liveCalories,
     startSession,
@@ -160,8 +159,8 @@ export default function TrackScreen() {
         <View style={styles.metricsRow}>
           <MetricCard
             icon="speedometer-outline"
-            label="Speed"
-            value={formatSpeed(currentSpeedKmh)}
+            label="Avg Speed"
+            value={formatSpeed(avgSpeedKmh)}
             unit="km/h"
             colors={colors}
           />
