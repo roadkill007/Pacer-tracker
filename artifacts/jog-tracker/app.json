@@ -18,13 +18,16 @@
       "infoPlist": {
         "NSMotionUsageDescription": "Pacer uses motion sensors to measure your jogging speed and detect steps.",
         "NSHealthShareUsageDescription": "Pacer reads step count to track your jog.",
-        "NSHealthUpdateUsageDescription": "Pacer saves workout data to Health."
+        "NSHealthUpdateUsageDescription": "Pacer saves workout data to Health.",
+        "NSLocationWhenInUseUsageDescription": "Pacer uses your location to accurately measure distance during your jog."
       }
     },
     "android": {
       "permissions": [
         "android.permission.ACTIVITY_RECOGNITION",
-        "android.permission.BODY_SENSORS"
+        "android.permission.BODY_SENSORS",
+        "android.permission.ACCESS_FINE_LOCATION",
+        "android.permission.ACCESS_COARSE_LOCATION"
       ]
     },
     "web": {

@@ -193,6 +193,11 @@ export default function TrackScreen() {
           />
         </View>
 
+        {/* Disclaimer */}
+        <Text style={[styles.disclaimer, { color: colors.textTertiary, fontFamily: "Inter_400Regular" }]}>
+          ⓘ Calorie & weight estimates assume avg body weight. Add your weight for accuracy.
+        </Text>
+
         {/* Avg Speed */}
         {!isIdle && (
           <View
@@ -457,6 +462,14 @@ const styles = StyleSheet.create({
   metricLabel: { fontSize: 12, marginTop: 4 },
   metricValue: { fontSize: 24, marginTop: 2 },
   metricUnit: { fontSize: 11 },
+  disclaimer: {
+    fontSize: 11,
+    textAlign: "center",
+    marginTop: 6,
+    marginBottom: 4,
+    paddingHorizontal: 8,
+    lineHeight: 16,
+  },
   avgCard: {
     flexDirection: "row",
     alignItems: "center",
