@@ -1,4 +1,4 @@
-import AppIcon from "@/components/AppIcon";
+import { Ionicons } from "@expo/vector-icons";
 import * as Haptics from "expo-haptics";
 import { LinearGradient } from "expo-linear-gradient";
 import { router } from "expo-router";
@@ -133,7 +133,6 @@ export default function TrackScreen() {
               />
             )}
             <View style={styles.timerStatusRow}>
-              {isRunning && <View style={styles.liveIndicator} />}
               <Text
                 style={[
                   styles.timerLabel,
@@ -210,7 +209,7 @@ export default function TrackScreen() {
               },
             ]}
           >
-            <AppIcon name="analytics-outline" size={18} color={colors.textSecondary} />
+            <Ionicons name="analytics-outline" size={18} color={colors.textSecondary} />
             <Text style={[styles.avgLabel, { color: colors.textSecondary, fontFamily: "Inter_500Medium" }]}>
               Avg Speed
             </Text>
@@ -233,7 +232,7 @@ export default function TrackScreen() {
             ]}
           >
             <View style={styles.summaryHeader}>
-              <AppIcon name="checkmark-circle" size={22} color={colors.accent} />
+              <Ionicons name="checkmark-circle" size={22} color={colors.accent} />
               <Text style={[styles.summaryTitle, { color: colors.text, fontFamily: "Inter_700Bold" }]}>
                 Session Saved!
               </Text>
@@ -268,7 +267,7 @@ export default function TrackScreen() {
               end={{ x: 1, y: 1 }}
               style={styles.startBtnInner}
             >
-              <AppIcon name="play" size={26} color="#fff" />
+              <Ionicons name="play" size={26} color="#fff" />
               <Text style={[styles.btnText, { fontFamily: "Inter_700Bold" }]}>Start</Text>
             </LinearGradient>
           </Pressable>
@@ -283,7 +282,7 @@ export default function TrackScreen() {
                 { backgroundColor: colors.surface, borderColor: colors.border, opacity: pressed ? 0.7 : 1 },
               ]}
             >
-              <AppIcon name="pause" size={24} color={colors.text} />
+              <Ionicons name="pause" size={24} color={colors.text} />
             </Pressable>
             <Pressable
               onPress={handleStop}
@@ -295,7 +294,7 @@ export default function TrackScreen() {
                 end={{ x: 1, y: 1 }}
                 style={styles.startBtnInner}
               >
-                <AppIcon name="stop" size={22} color="#fff" />
+                <Ionicons name="stop" size={22} color="#fff" />
                 <Text style={[styles.btnText, { fontFamily: "Inter_700Bold" }]}>Stop</Text>
               </LinearGradient>
             </Pressable>
@@ -314,7 +313,7 @@ export default function TrackScreen() {
                 end={{ x: 1, y: 1 }}
                 style={styles.startBtnInner}
               >
-                <AppIcon name="play" size={22} color="#fff" />
+                <Ionicons name="play" size={22} color="#fff" />
                 <Text style={[styles.btnText, { fontFamily: "Inter_700Bold" }]}>Resume</Text>
               </LinearGradient>
             </Pressable>
@@ -325,7 +324,7 @@ export default function TrackScreen() {
                 { backgroundColor: "#FEE2E2", borderColor: "#FECACA", opacity: pressed ? 0.7 : 1 },
               ]}
             >
-              <AppIcon name="stop" size={24} color="#EF4444" />
+              <Ionicons name="stop" size={24} color="#EF4444" />
             </Pressable>
           </View>
         )}
@@ -342,7 +341,7 @@ function MetricCard({
   colors,
   highlight,
 }: {
-  icon: string;
+  icon: keyof typeof Ionicons.glyphMap;
   label: string;
   value: string;
   unit: string;
@@ -360,7 +359,7 @@ function MetricCard({
         },
       ]}
     >
-      <AppIcon name={icon as any} size={20} color={highlight ? colors.accent : colors.textSecondary} />
+      <Ionicons name={icon as keyof typeof Ionicons.glyphMap} size={20} color={highlight ? colors.accent : colors.textSecondary} />
       <Text style={[styles.metricLabel, { color: colors.textSecondary, fontFamily: "Inter_500Medium" }]}>
         {label}
       </Text>
@@ -423,12 +422,6 @@ const styles = StyleSheet.create({
     alignItems: "center",
     gap: 8,
     marginBottom: 10,
-  },
-  liveIndicator: {
-    width: 8,
-    height: 8,
-    borderRadius: 4,
-    backgroundColor: "rgba(255,255,255,0.9)",
   },
   timerLabel: {
     fontSize: 12,

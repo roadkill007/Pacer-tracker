@@ -1,4 +1,4 @@
-import AppIcon from "@/components/AppIcon";
+import { Ionicons } from "@expo/vector-icons";
 import { LinearGradient } from "expo-linear-gradient";
 import React, { useMemo, useState } from "react";
 import {
@@ -98,7 +98,7 @@ export default function DashboardScreen() {
 
         {activeStats.totalSessions === 0 ? (
           <View style={[styles.emptyState, { backgroundColor: colors.surface, borderColor: colors.border }]}>
-            <AppIcon name="fitness-outline" size={40} color={colors.textTertiary} />
+            <Ionicons name="fitness-outline" size={40} color={colors.textTertiary} />
             <Text style={[styles.emptyTitle, { color: colors.textSecondary, fontFamily: "Inter_600SemiBold" }]}>
               No sessions yet
             </Text>
@@ -132,7 +132,7 @@ export default function DashboardScreen() {
                 </Text>
               </View>
               <View style={styles.lbsBannerIcon}>
-                <AppIcon name="scale-outline" size={40} color="rgba(255,255,255,0.85)" />
+                <Ionicons name="scale-outline" size={40} color="rgba(255,255,255,0.85)" />
               </View>
             </View>
           </>
@@ -187,7 +187,7 @@ export default function DashboardScreen() {
                 {activeStats.avgPaceMinKm.toFixed(1)} min/km
               </Text>
             </View>
-            <AppIcon name="stopwatch-outline" size={36} color="rgba(255,255,255,0.8)" />
+            <Ionicons name="stopwatch-outline" size={36} color="rgba(255,255,255,0.8)" />
           </View>
         )}
       </ScrollView>
@@ -203,7 +203,7 @@ function StatCard({
   colors,
   highlight,
 }: {
-  icon: string;
+  icon: keyof typeof Ionicons.glyphMap;
   label: string;
   value: string;
   unit?: string;
@@ -221,7 +221,7 @@ function StatCard({
         },
       ]}
     >
-      <AppIcon name={icon as any} size={20} color={highlight ? colors.accent : colors.textSecondary} />
+      <Ionicons name={icon as keyof typeof Ionicons.glyphMap} size={20} color={highlight ? colors.accent : colors.textSecondary} />
       <Text style={[styles.statLabel, { color: colors.textSecondary, fontFamily: "Inter_500Medium" }]}>
         {label}
       </Text>
