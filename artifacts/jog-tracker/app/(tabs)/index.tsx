@@ -364,7 +364,7 @@ function MetricCard({
       <Text style={[styles.metricLabel, { color: colors.textSecondary, fontFamily: "Inter_500Medium" }]}>
         {label}
       </Text>
-      <Text style={[styles.metricValue, { color: highlight ? colors.accent : colors.text, fontFamily: "Inter_700Bold" }]}>
+      <Text style={[styles.metricValue, { color: "#0f0f0f", fontFamily: "Inter_700Bold" }]}>
         {value}
       </Text>
       {unit ? (
