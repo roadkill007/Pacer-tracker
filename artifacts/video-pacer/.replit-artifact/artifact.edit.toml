@@ -1,0 +1,24 @@
+kind = "video"
+previewPath = "/video-pacer/"
+title = "Pacer Marketing Video"
+version = "1.0.0"
+id = "artifacts/video-pacer"
+router = "path"
+
+[[integratedSkills]]
+name = "video-js"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/video-pacer/" ]
+localPort = 8080
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/video-pacer", "run", "build" ]
+publicDir = "artifacts/video-pacer/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
