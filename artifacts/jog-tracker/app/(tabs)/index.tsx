@@ -121,14 +121,14 @@ export default function TrackScreen() {
             style={[
               styles.timerCard,
               {
-                backgroundColor: isRunning ? colors.accent : colors.surface,
+                backgroundColor: isRunning ? colors.accentLight : colors.surface,
                 shadowColor: colors.cardShadow,
               },
             ]}
           >
             {isRunning && (
               <LinearGradient
-                colors={["#FF7A45", "#FF5E1F"]}
+                colors={["#3B82F6", "#2563EB"]}
                 start={{ x: 0, y: 0 }}
                 end={{ x: 1, y: 1 }}
                 style={StyleSheet.absoluteFill}
@@ -265,7 +265,7 @@ export default function TrackScreen() {
             style={({ pressed }) => [{ opacity: pressed ? 0.85 : 1 }]}
           >
             <LinearGradient
-              colors={["#FF7A45", "#FF5E1F", "#E04A10"]}
+              colors={["#3B82F6", "#2563EB", "#1D4ED8"]}
               start={{ x: 0, y: 0 }}
               end={{ x: 1, y: 1 }}
               style={styles.startBtnInner}
@@ -311,7 +311,7 @@ export default function TrackScreen() {
               style={({ pressed }) => [{ opacity: pressed ? 0.85 : 1 }]}
             >
               <LinearGradient
-                colors={["#FF7A45", "#FF5E1F", "#E04A10"]}
+                colors={["#3B82F6", "#2563EB", "#1D4ED8"]}
                 start={{ x: 0, y: 0 }}
                 end={{ x: 1, y: 1 }}
                 style={styles.startBtnInner}
@@ -505,7 +505,7 @@ const styles = StyleSheet.create({
     paddingVertical: 18,
     paddingHorizontal: 48,
     borderRadius: 50,
-    shadowColor: "#FF5E1F",
+    shadowColor: "#2563EB",
     shadowOffset: { width: 0, height: 6 },
     shadowOpacity: 0.4,
     shadowRadius: 14,

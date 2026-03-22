@@ -17,6 +17,7 @@ import Colors from "@/constants/colors";
 import { useJog } from "@/context/JogContext";
 import { formatDistance, formatDuration } from "@/utils/format";
 import {
+  calcLbsLost,
   getAllTimeStats,
   getDayStats,
   getWeekStats,
@@ -106,14 +107,35 @@ export default function DashboardScreen() {
             </Text>
           </View>
         ) : (
-          <View style={styles.statsGrid}>
-            <StatCard icon="timer-outline" label="Total Time" value={formatDuration(activeStats.totalDurationSeconds)} colors={colors} />
-            <StatCard icon="map-outline" label="Distance" value={formatDistance(activeStats.totalDistanceMeters)} colors={colors} />
-            <StatCard icon="flame-outline" label="Calories" value={`${activeStats.totalCalories}`} unit="kcal" colors={colors} highlight />
-            <StatCard icon="footsteps-outline" label="Steps" value={activeStats.totalSteps.toLocaleString()} colors={colors} />
-            <StatCard icon="speedometer-outline" label="Avg Speed" value={`${activeStats.avgSpeedKmh}`} unit="km/h" colors={colors} />
-            <StatCard icon="trending-up-outline" label="Sessions" value={`${activeStats.totalSessions}`} colors={colors} />
-          </View>
+          <>
+            <View style={styles.statsGrid}>
+              <StatCard icon="timer-outline" label="Total Time" value={formatDuration(activeStats.totalDurationSeconds)} colors={colors} />
+              <StatCard icon="map-outline" label="Distance" value={formatDistance(activeStats.totalDistanceMeters)} colors={colors} />
+              <StatCard icon="flame-outline" label="Calories" value={`${activeStats.totalCalories}`} unit="kcal" colors={colors} highlight />
+              <StatCard icon="footsteps-outline" label="Steps" value={activeStats.totalSteps.toLocaleString()} colors={colors} />
+              <StatCard icon="speedometer-outline" label="Avg Speed" value={`${activeStats.avgSpeedKmh}`} unit="km/h" colors={colors} />
+              <StatCard icon="trending-up-outline" label="Sessions" value={`${activeStats.totalSessions}`} colors={colors} />
+              <StatCard icon="barbell-outline" label="Lbs Lost" value={`${activeStats.totalLbsLost}`} unit="lbs" colors={colors} highlight />
+            </View>
+
+            {/* Pounds Lost Feature Banner */}
+            <View style={[styles.lbsBanner, { backgroundColor: colors.accent, shadowColor: colors.accent }]}>
+              <View style={styles.lbsBannerLeft}>
+                <Text style={[styles.lbsBannerLabel, { fontFamily: "Inter_500Medium" }]}>
+                  Pounds Lost
+                </Text>
+                <Text style={[styles.lbsBannerValue, { fontFamily: "Inter_700Bold" }]}>
+                  {activeStats.totalLbsLost} lbs
+                </Text>
+                <Text style={[styles.lbsBannerSub, { fontFamily: "Inter_400Regular" }]}>
+                  {(activeStats.totalDistanceMeters / 1000).toFixed(1)} km × 62.1 ÷ 3,500
+                </Text>
+              </View>
+              <View style={styles.lbsBannerIcon}>
+                <Ionicons name="scale-outline" size={40} color="rgba(255,255,255,0.85)" />
+              </View>
+            </View>
+          </>
         )}
 
         {/* Weekly Chart */}
@@ -133,7 +155,7 @@ export default function DashboardScreen() {
                   <View style={styles.barWrapper}>
                     {bar.distanceKm > 0 ? (
                       <LinearGradient
-                        colors={isToday ? ["#FF7A45", "#FF5E1F"] : [colors.accent + "60", colors.accent + "30"]}
+                        colors={isToday ? ["#3B82F6", "#2563EB"] : [colors.accent + "60", colors.accent + "30"]}
                         style={[styles.bar, { height: Math.max(barH, 4), borderRadius: 6 }]}
                       />
                     ) : (
@@ -302,4 +324,36 @@ const styles = StyleSheet.create({
   },
   paceLabel: { fontSize: 13, marginBottom: 4 },
   paceValue: { fontSize: 26, letterSpacing: -0.5 },
+  lbsBanner: {
+    borderRadius: 20,
+    padding: 20,
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "space-between",
+    marginBottom: 16,
+    shadowOffset: { width: 0, height: 4 },
+    shadowOpacity: 0.3,
+    shadowRadius: 12,
+    elevation: 6,
+  },
+  lbsBannerLeft: { flex: 1 },
+  lbsBannerLabel: {
+    fontSize: 12,
+    color: "rgba(255,255,255,0.75)",
+    letterSpacing: 0.5,
+    marginBottom: 4,
+  },
+  lbsBannerValue: {
+    fontSize: 36,
+    color: "#FFFFFF",
+    letterSpacing: -1,
+  },
+  lbsBannerSub: {
+    fontSize: 11,
+    color: "rgba(255,255,255,0.6)",
+    marginTop: 4,
+  },
+  lbsBannerIcon: {
+    marginLeft: 16,
+  },
 });

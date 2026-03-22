@@ -1,5 +1,10 @@
 import { JogSession } from "@/context/JogContext";
 
+export function calcLbsLost(distanceMeters: number): number {
+  const km = distanceMeters / 1000;
+  return parseFloat(((km * 62.1) / 3500).toFixed(2));
+}
+
 function startOfDay(date: Date): number {
   const d = new Date(date);
   d.setHours(0, 0, 0, 0);
@@ -20,6 +25,7 @@ export type PeriodStats = {
   totalDistanceMeters: number;
   totalCalories: number;
   totalSteps: number;
+  totalLbsLost: number;
   avgSpeedKmh: number;
   avgPaceMinKm: number;
 };
@@ -31,6 +37,7 @@ function emptyStats(): PeriodStats {
     totalDistanceMeters: 0,
     totalCalories: 0,
     totalSteps: 0,
+    totalLbsLost: 0,
     avgSpeedKmh: 0,
     avgPaceMinKm: 0,
   };
@@ -67,6 +74,7 @@ function computeStats(sessions: JogSession[]): PeriodStats {
     totalDistanceMeters: totals.totalDistanceMeters,
     totalCalories: totals.totalCalories,
     totalSteps: totals.totalSteps,
+    totalLbsLost: calcLbsLost(totals.totalDistanceMeters),
     avgSpeedKmh: parseFloat(avgSpeedKmh.toFixed(1)),
     avgPaceMinKm: parseFloat(avgPaceMinKm.toFixed(1)),
   };

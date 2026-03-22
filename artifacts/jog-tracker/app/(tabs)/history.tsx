@@ -16,6 +16,7 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import Colors from "@/constants/colors";
 import { JogSession, useJog } from "@/context/JogContext";
+import { calcLbsLost } from "@/utils/stats";
 import {
   formatDate,
   formatDistance,
@@ -164,7 +165,7 @@ export default function HistoryScreen() {
                 {/* Card Header */}
                 <View style={styles.cardHeader}>
                   <LinearGradient
-                    colors={["#FF7A45", "#FF5E1F"]}
+                    colors={["#3B82F6", "#2563EB"]}
                     style={styles.sessionIcon}
                   >
                     <Ionicons name="fitness" size={17} color="#fff" />
@@ -198,7 +199,9 @@ export default function HistoryScreen() {
                   <View style={[styles.statDivider, { backgroundColor: colors.border }]} />
                   <QuickStat label="Steps" value={s.steps.toLocaleString()} colors={colors} />
                   <View style={[styles.statDivider, { backgroundColor: colors.border }]} />
-                  <QuickStat label="Calories" value={`${s.calories}`} suffix="kcal" colors={colors} highlight />
+                  <QuickStat label="Calories" value={`${s.calories}`} suffix="kcal" colors={colors} />
+                  <View style={[styles.statDivider, { backgroundColor: colors.border }]} />
+                  <QuickStat label="Lbs Lost" value={`${calcLbsLost(s.distanceMeters)}`} suffix="lbs" colors={colors} highlight />
                 </View>
 
                 {/* Expanded Detail */}

@@ -1,6 +1,6 @@
-const accent = "#FF5E1F";
-const accentLight = "#FF7A45";
-const accentDark = "#E04A10";
+const accent = "#2563EB";
+const accentLight = "#3B82F6";
+const accentDark = "#1D4ED8";
 
 export default {
   light: {
