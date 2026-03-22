@@ -101,13 +101,14 @@ export default function TrackScreen() {
   return (
     <View style={[styles.container, { backgroundColor: colors.background }]}>
       <ScrollView
+        style={{ flex: 1 }}
         contentInsetAdjustmentBehavior="automatic"
         showsVerticalScrollIndicator={false}
         contentContainerStyle={[
           styles.scrollContent,
           {
             paddingTop: isWeb ? webTopPad + 16 : insets.top + 16,
-            paddingBottom: isWeb ? webBottomPad + 130 : insets.bottom + 130,
+            paddingBottom: 24,
           },
         ]}
       >
@@ -257,7 +258,7 @@ export default function TrackScreen() {
         style={[
           styles.controls,
           {
-            paddingBottom: isWeb ? webBottomPad + 84 : insets.bottom + 100,
+            paddingBottom: isWeb ? webBottomPad + 16 : insets.bottom + 16,
             backgroundColor: colors.background,
             borderTopColor: colors.border,
           },
@@ -496,10 +497,6 @@ const styles = StyleSheet.create({
   summaryStats: { flexDirection: "row", justifyContent: "space-between" },
   viewHistoryText: { fontSize: 14 },
   controls: {
-    position: "absolute",
-    bottom: 0,
-    left: 0,
-    right: 0,
     alignItems: "center",
     paddingTop: 16,
     borderTopWidth: StyleSheet.hairlineWidth,
