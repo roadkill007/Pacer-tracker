@@ -420,6 +420,7 @@ const styles = StyleSheet.create({
     fontSize: 12,
     letterSpacing: 2.5,
     marginBottom: 4,
+    paddingBottom: 7,
   },
   timerText: {
     fontSize: 52,
