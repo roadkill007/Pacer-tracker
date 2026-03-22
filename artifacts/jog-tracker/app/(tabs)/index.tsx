@@ -258,7 +258,7 @@ export default function TrackScreen() {
         style={[
           styles.controls,
           {
-            paddingBottom: isWeb ? webBottomPad + 16 : insets.bottom + 16,
+            paddingBottom: 1,
             backgroundColor: colors.background,
             borderTopColor: colors.border,
           },
