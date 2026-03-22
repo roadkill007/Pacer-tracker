@@ -49,7 +49,7 @@ function CustomSplash({ onDone }: { onDone: () => void }) {
         duration: 380,
         useNativeDriver: true,
       }).start(onDone);
-    }, 1600);
+    }, 2800);
 
     return () => clearTimeout(timer);
   }, []);
