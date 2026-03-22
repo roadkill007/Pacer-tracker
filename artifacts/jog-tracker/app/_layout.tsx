@@ -32,19 +32,20 @@ const { width: SCREEN_WIDTH } = Dimensions.get("window");
 const LOGO_SIZE = SCREEN_WIDTH * 0.38;
 
 function CustomSplash({ onDone }: { onDone: () => void }) {
-  const opacity = useRef(new Animated.Value(1)).current;
-  const scale = useRef(new Animated.Value(0.82)).current;
+  const screenOpacity = useRef(new Animated.Value(1)).current;
+  const textOpacity = useRef(new Animated.Value(0)).current;
 
   useEffect(() => {
-    Animated.spring(scale, {
+    // Text fades in shortly after the logo is already visible
+    Animated.timing(textOpacity, {
       toValue: 1,
-      tension: 60,
-      friction: 9,
+      duration: 500,
+      delay: 300,
       useNativeDriver: true,
     }).start();
 
     const timer = setTimeout(() => {
-      Animated.timing(opacity, {
+      Animated.timing(screenOpacity, {
         toValue: 0,
         duration: 380,
         useNativeDriver: true,
@@ -55,12 +56,17 @@ function CustomSplash({ onDone }: { onDone: () => void }) {
   }, []);
 
   return (
-    <Animated.View style={[styles.splashContainer, { opacity }]}>
-      <Animated.View style={[styles.iconWrapper, { transform: [{ scale }] }]}>
+    <Animated.View style={[styles.splashContainer, { opacity: screenOpacity }]}>
+      {/* Logo renders instantly — no entrance animation */}
+      <View style={styles.iconWrapper}>
         <Image source={LOGO} style={styles.logo} resizeMode="cover" />
-      </Animated.View>
-      <Text style={styles.splashTitle}>Pacer</Text>
-      <Text style={styles.splashSub}>Your personal run tracker</Text>
+      </View>
+      <Animated.Text style={[styles.splashTitle, { opacity: textOpacity }]}>
+        Pacer
+      </Animated.Text>
+      <Animated.Text style={[styles.splashSub, { opacity: textOpacity }]}>
+        Your personal run tracker
+      </Animated.Text>
     </Animated.View>
   );
 }
