@@ -7,7 +7,6 @@ import {
   Animated,
   Platform,
   Pressable,
-  ScrollView,
   StyleSheet,
   Text,
   View,
@@ -100,15 +99,13 @@ export default function TrackScreen() {
 
   return (
     <View style={[styles.container, { backgroundColor: colors.background }]}>
-      <ScrollView
-        style={{ flex: 1 }}
-        contentInsetAdjustmentBehavior="automatic"
-        showsVerticalScrollIndicator={false}
-        contentContainerStyle={[
+      <View
+        style={[
           styles.scrollContent,
           {
+            flex: 1,
             paddingTop: isWeb ? webTopPad + 16 : insets.top + 16,
-            paddingBottom: 24,
+            paddingBottom: 8,
           },
         ]}
       >
@@ -251,7 +248,7 @@ export default function TrackScreen() {
             </Pressable>
           </View>
         )}
-      </ScrollView>
+      </View>
 
       {/* Controls */}
       <View style={styles.controls}>
