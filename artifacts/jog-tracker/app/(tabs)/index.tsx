@@ -136,7 +136,7 @@ export default function TrackScreen() {
                 styles.timerLabel,
                 {
                   fontFamily: "Inter_500Medium",
-                  color: isRunning ? "rgba(255,255,255,0.8)" : colors.textSecondary,
+                  color: isRunning ? "rgba(255,255,255,0.8)" : "#6b7280",
                 },
               ]}
             >
